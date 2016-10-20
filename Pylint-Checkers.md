@@ -1,4 +1,4 @@
-#Pylint checker note
+#Pylint Checker note
 
 Want to discover:
 * The purpose of checkers in pylint.  
