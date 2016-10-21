@@ -46,7 +46,7 @@ Side note example:
 
 is equivalent to  
 
-    def check_messages('assigning_to_self):
+    def check_messages('assigning_to_self'):
         """decorator to store messages that are handled by a checker method"""
     
         def store_messages(visit_assign(self, node)):
