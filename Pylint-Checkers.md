@@ -20,7 +20,7 @@ We're using AST checkers in PyTA.
 
 > In pylint/utils.py, method add_checker() of class PyLintASTWalker collects visit methods. Checker methods are named visit_* because in line 954 of pylint/util.py, there is an if statement that makes sure only methods that start with 'visit_' are added.
 
-    if member.startswith('visit_'):
+>    if member.startswith('visit_'):
 
 * Explain *all* of the boilerplate that goes into writing your own custom checker.  
 
