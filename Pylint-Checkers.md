@@ -18,6 +18,10 @@ We're using AST checkers in PyTA.
 * Get an AST representation for the module
 * Make a depth first descent of the tree, calling visit_<> on each AST checker when entering a node, and leave_<> on the back traversal.  
 
+> In pylint/utils.py, method add_checker() of class PyLintASTWalker collects visit methods. Checker methods are named visit_* because in line 954 of pylint/util.py, there is an if statement that makes sure only methods that start with 'visit_' are added.
+
+    if member.startswith('visit_'):
+
 * Explain *all* of the boilerplate that goes into writing your own custom checker.  
 
 > The components of a checker:
@@ -33,7 +37,8 @@ The displayed message is used for displaying the message to the user, once it is
 * Explain how an error detected by a checker is stored.  
 
 > from pylint.checkers.utils import check_messages   
-Uses decorator check_messages to store messages.  
+check_messages in pylint.checkers.utils is a decorator that adds the message symbol string to the attribute, checks_msgs, of the visit method.
+
 
 Side note example:  
   
@@ -54,8 +59,5 @@ is equivalent to
             return visit_assign()
         return store_messages  
 
-Question: 
-* What is checks.msgs? It only appears twice in pylint.
-* Why use a decorator? It seems redundant. 
-* In BaseChecker, linter=None is the default. What does self.linter.add_message in add_message do? What is a linter?
+
 
