@@ -1,7 +1,7 @@
 ## The purpose of checkers in Pylint.  
 Checkers check through the code and store errors as message objects.
 
-More information about Pylint and checkers in Pylint:
+> More information about Pylint and checkers in Pylint:
 * Pylint doc  
 <https://pylint.readthedocs.io/en/latest/>
 * Pylint checkers files  
