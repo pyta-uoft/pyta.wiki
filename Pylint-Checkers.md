@@ -4,7 +4,9 @@
 Checkers check through the code and store errors as message objects.
 
 ## How are checkers used in PyTA?
-When a user call *python_ta.check_all()* to check a piece of code, linter in method *_check()* will load the default checkers as well as PyTA's custom checkers. Checker methods in checker will then be called to detect errors and store error messages.
+When a user call *python_ta.check_all()* to check a piece of code, linter in method *_check()* will load the default checkers as well as PyTA's custom checkers. 
+
+Checker methods in checker will then be called to detect errors and store error messages.
 
 ## How a checker's methods are called? Why they're named `visit_*`?
 
@@ -29,7 +31,9 @@ After Checker is stored in Pylinter._checker,
 ##How an error detected by a checker is stored?
 
 When visit method is called, the decorator *check_messages()* in pylint.checkers.utils.py adds the message symbol string to attribute *checks_msgs* of the visit method.  
-The attribute *checks_msgs* is then used by method *_is_method_enabled()* of class *PyLintASTWalker(object)*, which is used by method *add_checker()* to check if the checker's method is enabled. Only methods that are enabled are added to self.visit_events() and therefore can be called. 
+
+The attribute *checks_msgs* is then used by method *_is_method_enabled()* of class *PyLintASTWalker(object)*, which is used by method *add_checker()* to check if the checker's method is enabled. Only methods that are enabled are added to self.visit_events() and therefore can be called.   
+
 In the following example, the message symbol 'assigning_to_self' is passed into *check_messages()* as a parameter. The function *store_messages()* adds 'assigning_to_self' to checks_msgs of *visit_assign()* and returns *visit_assign()*. *visit_assign()* then calls *add_message()* in the end.
 
 Example:  
@@ -52,10 +56,17 @@ The example above is equivalent to:
             return visit_assign()
         return store_messages  
 
-If an error is detected in *visit_assign()*, add_message stores the message as a Message object to the reporter by calling self.reporter.handle_message(Message()) in the end. The method add_message() is inherited from class *MessagesHandlerMixIn(object)* in pylint/utils.py.
-But where does add_message() get all the message information from?
-Go back to section ###How a checker's methods are called? when *linter.register_checker(Checker(linter))* is called. *linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, it also calls self.msgs_store.register_messages(checker) when error messages are detected in a checker.  
-When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, *register_messages()* in class MessagesStore() register the message information and store them in *self.msgs_store._messages*. When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
+If an error is detected in *visit_assign()*, add_message stores the message as a Message object to the reporter by calling self.reporter.handle_message(Message()) in the end. The method add_message() is inherited from class *MessagesHandlerMixIn(object)* in pylint/utils.py.  
+
+But where does add_message() get all the message information from?  
+
+Go back to section ###How a checker's methods are called? when *linter.register_checker(Checker(linter))* is called.  
+
+*linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, it also calls self.msgs_store.register_messages(checker) when error messages are detected in a checker.  
+ 
+When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, *register_messages()* in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
+
+When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
 
 * Explain *all* of the boilerplate that goes into writing your own custom checker.  
 
