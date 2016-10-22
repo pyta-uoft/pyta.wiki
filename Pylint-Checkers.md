@@ -91,17 +91,21 @@ When *add_message()* is called, it gets the message information by calling *self
 <https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py>
 
 
-## *all* of the boilerplate that goes into writing your own custom checker.  
+## *All* of the boilerplate that goes into writing your own custom checker.  
 
-* The components of a checker:
-* a name. The name is being used for generating a special configuration section of the checker, in case in has provided options.
-* a priority that needs to be lower than 0. The checkers are ordered by the priority, from the most negative to the most positive. If priority >= 0, *register_checker()* wouldn't run.
-* a message dictionary. Each checker is being used for finding problems in your code, the problems being displayed to the user through messages. The message dictionary should specify what messages the said checker is going to emit. It has the following format:
+### The components of a checker:
+* A name. The name is being used for generating a special configuration section of the checker, in case in has provided options.  
+
+* A message dictionary. Each checker is being used for finding problems in your code, the problems being displayed to the user through messages. The message dictionary should specify what messages the said checker is going to emit. It has the following format:
 msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
 The message id should be a 5-digits number, prefixed with a message category. There are multiple message categories, these being C, W, E, F, R, standing for Convention, Warning, Error, Fatal and Refactoring. The rest of the 5 digits should not conflict with existing checkers and they should be consistent across the checker. For instance, the first two digits should not be different across the checker.
 The displayed message is used for displaying the message to the user, once it is emitted. The message symbol is an alias of the message id and it can be used wherever the message id can be used. The message help is used when calling pylint --help-msg.  
-* an options list (optional).
 
+* A priority that needs to be lower than 0. The checkers are ordered by the priority, from the most negative to the most positive. If priority >= 0, *register_checker()* wouldn't run.  
+ 
+* A visit method that is decorated by *check_messages()*.
+
+* A register method that registers the checker to Pylinter._checkers.
 
 
 Issues:
