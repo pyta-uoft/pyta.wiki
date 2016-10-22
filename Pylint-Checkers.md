@@ -37,10 +37,9 @@ The displayed message is used for displaying the message to the user, once it is
 * Explain how an error detected by a checker is stored.  
 
 > from pylint.checkers.utils import check_messages   
-check_messages in pylint.checkers.utils is a decorator that adds the message symbol string to the attribute checks_msgs*, a tuple, of the visit method. The attribute checks_msgs*
+When visit method is called, the decorator *check_messages()* in pylint.checkers.utils.py adds the message symbol string to attribute *checks_msgs* of the visit method (The attribute *checks_msgs* is then used by method *_is_method_enabled()* of class *PyLintASTWalker(object)*, which is used by other methods to check if the checker's method is enabled). In the following example, the message symbol 'assigning_to_self' is passed into *check_messages()* as a parameter. The function *store_messages()* then adds 'assigning_to_self' to checks_msgs of *visit_assign()* and returns *visit_assign()*. If an error is detected in *visit_assign()*, add_message stores the message as a Message object to the reporter by calling self.reporter.handle_message(Message()) in the end. 
 
-
-Side note example:  
+Example:  
   
         @check_messages('assigning_to_self')  
         def visit_assign(self, node):  
@@ -58,6 +57,8 @@ is equivalent to
             visit_assign.checks_msgs = 'assigning_to_self'
             return visit_assign()
         return store_messages  
+
+> The method add_message() is inherited from class *MessagesHandlerMixIn(object)* in pylint/utils.py.
 
 
 
