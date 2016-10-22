@@ -91,9 +91,11 @@ When *add_message()* is called, it gets the message information by calling *self
 <https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py>
 
 
-## *All* of the boilerplate that goes into writing your own custom checker.  
+## All of the boilerplate that goes into writing your own custom checker.  
 
 ### The components of a checker:
+* Import statements. 
+
 * A name. The name is being used for generating a special configuration section of the checker, in case in has provided options.  
 
 * A message dictionary. Each checker is being used for finding problems in your code, the problems being displayed to the user through messages. The message dictionary should specify what messages the said checker is going to emit. It has the following format:
