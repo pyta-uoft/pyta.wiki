@@ -7,6 +7,11 @@
 
 ##Explain how a checker's methods are called, and why they're named `visit_*`.  
 
+An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in. For each module, Pylint’s engine is doing the following:
+* Give the module source file as a stream to raw checkers
+* Get an AST representation for the module
+* Make a depth first descent of the tree, calling visit_<> on each AST checker when entering a node, and leave_<> on the back traversal. 
+
 In pylint/lint.py call *linter.load_plugin_modules()* ->   
 calls *module.register()* ->    
 calls *linter.register_checker(CheckerName(linter))* in pylint/lint.py ->  
@@ -19,11 +24,7 @@ message objects get stored in *self.msgs_store._messages* ->
 
     if member.startswith('visit_'):
 
-
-An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in. For each module, Pylint’s engine is doing the following:
-* Give the module source file as a stream to raw checkers
-* Get an AST representation for the module
-* Make a depth first descent of the tree, calling visit_<> on each AST checker when entering a node, and leave_<> on the back traversal.  
+ 
 
 
 * Explain *all* of the boilerplate that goes into writing your own custom checker.  
