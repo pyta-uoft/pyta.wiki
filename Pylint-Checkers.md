@@ -49,7 +49,7 @@ Example:
                 args = node.lineno  
                 self.add_message('assigning_to_self', node=node, args=args)    
 
-is equivalent to  
+The example above is equivalent to:
 
     def check_messages('assigning_to_self'):
         """decorator to store messages that are handled by a checker method"""
