@@ -12,18 +12,18 @@ There are several types of checker, but Pylint mainly uses AST checkers. An AST 
 
 If we have a checker named Checker, its checker's methods are called through the following steps:  
 
-* In pylint/lint.py call *linter.load_plugin_modules('Checker')* ->   
-* Calls *module.register()* ->    
-* Calls *linter.register_checker(Checker(linter))* in pylint/lint.py ->  
+* In pylint/lint.py call *linter.load_plugin_modules('Checker')*  
+* Calls *module.register()*      
+* Calls *linter.register_checker(Checker(linter))* in pylint/lint.py   
 * linter.register_checker(Checker) appends Checker to self._checkers of Pylinter
 
 After Checker is stored in Pylinter._checker,  
 
-* *check()* in pylint/lint.py calls *_do_checks()* if config.jobs == 1 ->  
-* *_do_checks()* calls *walker.add_checker(checker)* where *walker = utils.PyLintASTWalker(self)* ->  
-* In pylint/utils.py, add_checker() collects visit methods. A checker's methods are named visit_* because in line 954 of pylint/util.py, there is an if statement that makes sure only methods that start with 'visit_' are added -> 
-* *_do_checks()* then calls *self.check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)* ->  
-* *check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)* then performs a walk ->  
+* *check()* in pylint/lint.py calls *_do_checks()* if config.jobs == 1   
+* *_do_checks()* calls *walker.add_checker(checker)* where *walker = utils.PyLintASTWalker(self)*     
+* In pylint/utils.py, add_checker() collects visit methods. A checker's methods are named visit_* because in line 954 of pylint/util.py, there is an if statement that makes sure only methods that start with 'visit_' are added  
+* *_do_checks()* then calls *self.check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)*   
+* *check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)* then performs a walk     
 * *walk()* in pylint/util.py walks through the ast_node and perform visit_methods that *add_checker()* collected
  
 ##How an error detected by a checker is stored?
