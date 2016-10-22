@@ -40,8 +40,10 @@ After Checker is stored in Pylinter._checker,
 * *check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)* then performs a walk     
 * *walk()* in pylint/util.py walks through the ast_node and perform visit_methods that *add_checker()* collected
 
-The files above can be found in PyCQA's github pylint repository:
+> The files mentioned above can be found in PyCQA's github pylint repository:
+* pylint/utils.py  
 <https://github.com/PyCQA/pylint/blob/master/pylint/lint.py>
+* pylint/lint.py  
 <https://github.com/PyCQA/pylint/blob/master/pylint/utils.py>
 
 ##How an error detected by a checker is stored?
@@ -83,6 +85,10 @@ Go back to section **How a checker's methods are called?** when *linter.register
 When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, *register_messages()* in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
 
 When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
+
+> For more information about the decorator check_messages():
+* pylint/checkers/utils.py 
+<https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py>
 
 
 ## *all* of the boilerplate that goes into writing your own custom checker.  
