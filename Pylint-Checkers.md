@@ -13,8 +13,10 @@ When a user calls *python_ta.check_all()* to check a piece of code, linter in me
 
 Checker methods in checker will then be called to detect errors and store error messages.
 
-More information about python_ta.check_all() and PyTA's custom checkers can be found here:
+> More information about python_ta.check_all() and PyTA's custom checkers:
+* python_ta  
 <https://github.com/pyta-uoft/pyta/blob/master/python_ta/__init__.py>
+* PyTA's custom checkers  
 <https://github.com/pyta-uoft/pyta/tree/master/python_ta/checkers>
 
 
