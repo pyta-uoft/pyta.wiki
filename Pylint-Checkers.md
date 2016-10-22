@@ -68,4 +68,4 @@ The example above is equivalent to:
 
 
 Issues:
-There are some typos and inconsistency in naming style in checker files.
+There are some typos and inconsistency in naming style in PyTA checker files.
