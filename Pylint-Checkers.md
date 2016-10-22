@@ -1,12 +1,15 @@
 #Pylint Checker note
 
+
 ## The purpose of checkers in Pylint.  
 Checkers check through the code and store errors as message objects.
+
 
 ## How are checkers used in PyTA?
 When a user calls *python_ta.check_all()* to check a piece of code, linter in method *_check()* will load the default checkers as well as PyTA's custom checkers. 
 
 Checker methods in checker will then be called to detect errors and store error messages.
+
 
 ## How a checker's methods are called? Why they're named `visit_*`?
 
@@ -28,6 +31,7 @@ After Checker is stored in Pylinter._checker,
 * *check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)* then performs a walk     
 * *walk()* in pylint/util.py walks through the ast_node and perform visit_methods that *add_checker()* collected
  
+
 ##How an error detected by a checker is stored?
 
 When visit method is called, the decorator *check_messages()* in pylint.checkers.utils.py adds the message symbol string to attribute *checks_msgs* of the visit method.  
@@ -67,6 +71,7 @@ Go back to section **How a checker's methods are called?** when *linter.register
 When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, *register_messages()* in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
 
 When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
+
 
 ## *all* of the boilerplate that goes into writing your own custom checker.  
 
