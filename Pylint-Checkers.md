@@ -4,7 +4,7 @@
 Checkers check through the code and store errors as message objects.
 
 ## How are checkers used in PyTA?
-When a user call *python_ta.check_all()* to check a piece of code, linter in method *_check()* will load the default checkers as well as PyTA's custom checkers. 
+When a user calls *python_ta.check_all()* to check a piece of code, linter in method *_check()* will load the default checkers as well as PyTA's custom checkers. 
 
 Checker methods in checker will then be called to detect errors and store error messages.
 
@@ -60,7 +60,7 @@ If an error is detected in *visit_assign()*, add_message stores the message as a
 
 But where does add_message() get all the message information from?  
 
-Go back to section **How a checker's methods are called?_** when *linter.register_checker(Checker(linter))* is called.  
+Go back to section **How a checker's methods are called?** when *linter.register_checker(Checker(linter))* is called.  
 
 *linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, it also calls self.msgs_store.register_messages(checker) when error messages are detected in a checker.  
  
@@ -68,9 +68,9 @@ When *self.msgs_store.register_messages(checker)*, where self.msgs_store = Messa
 
 When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
 
-* Explain *all* of the boilerplate that goes into writing your own custom checker.  
+## *all* of the boilerplate that goes into writing your own custom checker.  
 
-## The components of a checker:
+* The components of a checker:
 * a name. The name is being used for generating a special configuration section of the checker, in case in has provided options.
 * a priority that needs to be lower than 0. The checkers are ordered by the priority, from the most negative to the most positive. If priority >= 0, *register_checker()* wouldn't run.
 * a message dictionary. Each checker is being used for finding problems in your code, the problems being displayed to the user through messages. The message dictionary should specify what messages the said checker is going to emit. It has the following format:
