@@ -1,16 +1,16 @@
 #Pylint Checker note
 
-* The purpose of checkers in Pylint.  
-> Checkers check through the code and store errors as message objects.
+## The purpose of checkers in Pylint.  
+* Checkers check through the code and store errors as message objects.
 
-* How checkers are used in PyTA.  
+## How checkers are used in PyTA.  
+* When a user call *python_ta.check_all()* to check a piece of code, linter in method *_check()* will load the default checkers as well as PyTA's custom checkers. Checker methods in checker will then be called to detect errors and store error messages.
 
 ##Explain how a checker's methods are called, and why they're named `visit_*`.  
 
-An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in. For each module, Pylint’s engine is doing the following:
-* Give the module source file as a stream to raw checkers
-* Get an AST representation for the module
-* Make a depth first descent of the tree, calling visit_<> on each AST checker when entering a node, and leave_<> on the back traversal. 
+There are several types of checker, but Pylint mainly uses AST checkers. An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in.
+
+A checker's methods are called in the following order:  
 
 In pylint/lint.py call *linter.load_plugin_modules()* ->   
 calls *module.register()* ->    
@@ -25,7 +25,6 @@ message objects get stored in *self.msgs_store._messages* ->
     if member.startswith('visit_'):
 
  
-
 
 * Explain *all* of the boilerplate that goes into writing your own custom checker.  
 
