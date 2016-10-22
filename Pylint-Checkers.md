@@ -8,7 +8,7 @@
 ##Explain how a checker's methods are called, and why they're named `visit_*`.  
 
 In pylint/lint.py call *linter.load_plugin_modules()* -> calls *module.register()* -> calls *linter.register_checker(CheckerName(linter))* in pylint/lint.py -> calls *self.msgs_store.register_messages(checker)* in pylint/util, where self.msgs_store = MessagesStore() -> message objects get stored in *self.msgs_store._messages* -> *check()* in pylint/lint.py calls *_do_checks()* if config.jobs == 1 -> *_do_checks()* calls *walker.add_checker(checker)* where *walker = utils.PyLintASTWalker(self)* 
-> In pylint/utils.py, method add_checker() of class PyLintASTWalker collects visit methods. Checker methods are named visit_* because in line 954 of pylint/util.py, there is an if statement that makes sure only methods that start with 'visit_' are added.  
+* In pylint/utils.py, method add_checker() of class PyLintASTWalker collects visit methods. Checker methods are named visit_* because in line 954 of pylint/util.py, there is an if statement that makes sure only methods that start with 'visit_' are added.  
 
     if member.startswith('visit_'):
 
