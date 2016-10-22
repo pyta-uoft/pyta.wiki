@@ -109,6 +109,8 @@ The displayed message is used for displaying the message to the user, once it is
 
 * A register method that registers the checker to Pylinter._checkers.
 
+> Part of the components description are taken from Pylint's doc on how to write a custom checker:
+<https://pylint.readthedocs.io/en/latest/reference_guide/custom_checkers.html>
 
 Issues:
 There are some typos and inconsistency in naming style in PyTA checker files.
