@@ -1,31 +1,29 @@
 #Pylint Checker note
 
-* The purpose of checkers in pylint.  
+* The purpose of checkers in Pylint.  
 > Checkers check through the code and store errors as message objects.
 
 * How checkers are used in PyTA.  
 
-* Explain how a checker's methods are called, and why they're named `visit_*`.  
+##Explain how a checker's methods are called, and why they're named `visit_*`.  
 
-> There are two types of checkers:
-* Raw checkers, which are analysing each module as a raw file stream (from pylint.interfaces import IRawChecker).
-* AST checkers, which are working on an AST representation of the module (from pylint.interfaces import IAstroidChecker).  
-We're using AST checkers in PyTA.  
+In pylint/lint.py call *linter.load_plugin_modules()* -> calls *module.register()* -> calls *linter.register_checker(CheckerName(linter))* in pylint/lint.py -> calls *self.msgs_store.register_messages(checker)* in pylint/util, where self.msgs_store = MessagesStore() -> message objects get stored in *self.msgs_store._messages* -> *check()* in pylint/lint.py calls *_do_checks()* if config.jobs == 1 -> *_do_checks()* calls *walker.add_checker(checker)* where *walker = utils.PyLintASTWalker(self)* 
+> In pylint/utils.py, method add_checker() of class PyLintASTWalker collects visit methods. Checker methods are named visit_* because in line 954 of pylint/util.py, there is an if statement that makes sure only methods that start with 'visit_' are added.  
 
-> An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in. To get description of the different classes used in an ast tree, look at the ast package documentation. For each module, Pylint’s engine is doing the following:
+    if member.startswith('visit_'):
+
+
+An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in. For each module, Pylint’s engine is doing the following:
 * Give the module source file as a stream to raw checkers
 * Get an AST representation for the module
 * Make a depth first descent of the tree, calling visit_<> on each AST checker when entering a node, and leave_<> on the back traversal.  
 
-> In pylint/utils.py, method add_checker() of class PyLintASTWalker collects visit methods. Checker methods are named visit_* because in line 954 of pylint/util.py, there is an if statement that makes sure only methods that start with 'visit_' are added.
-
-    if member.startswith('visit_'):
 
 * Explain *all* of the boilerplate that goes into writing your own custom checker.  
 
 > The components of a checker:
 * a name. The name is being used for generating a special configuration section of the checker, in case in has provided options.
-* a priority that needs to be lower than 0. The checkers are ordered by the priority, from the most negative to the most positive.
+* a priority that needs to be lower than 0. The checkers are ordered by the priority, from the most negative to the most positive. If priority >= 0, *register_checker()* wouldn't run.
 * a message dictionary. Each checker is being used for finding problems in your code, the problems being displayed to the user through messages. The message dictionary should specify what messages the said checker is going to emit. It has the following format:
 msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
 The message id should be a 5-digits number, prefixed with a message category. There are multiple message categories, these being C, W, E, F, R, standing for Convention, Warning, Error, Fatal and Refactoring. The rest of the 5 digits should not conflict with existing checkers and they should be consistent across the checker. For instance, the first two digits should not be different across the checker.
@@ -61,3 +59,5 @@ The example above is equivalent to:
 
 
 
+Issues:
+There are some typos and inconsistency in naming style in checker files.
