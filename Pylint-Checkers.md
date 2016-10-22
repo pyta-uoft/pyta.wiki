@@ -37,7 +37,7 @@ The displayed message is used for displaying the message to the user, once it is
 * Explain how an error detected by a checker is stored.  
 
 > When visit method is called, the decorator *check_messages()* in pylint.checkers.utils.py adds the message symbol string to attribute *checks_msgs* of the visit method (The attribute *checks_msgs* is then used by method *_is_method_enabled()* of class *PyLintASTWalker(object)*, which is used by other methods to check if the checker's method is enabled).  
-In the following example, the message symbol 'assigning_to_self' is passed into *check_messages()* as a parameter. The function *store_messages()* then adds 'assigning_to_self' to checks_msgs of *visit_assign()* and returns *visit_assign()*. If an error is detected in *visit_assign()*, add_message stores the message as a Message object to the reporter by calling self.reporter.handle_message(Message()) in the end. 
+In the following example, the message symbol 'assigning_to_self' is passed into *check_messages()* as a parameter. The function *store_messages()* then adds 'assigning_to_self' to checks_msgs of *visit_assign()* and returns *visit_assign()*. If an error is detected in *visit_assign()*, add_message stores the message as a Message object to the reporter by calling self.reporter.handle_message(Message()) in the end. The method add_message() is inherited from class *MessagesHandlerMixIn(object)* in pylint/utils.py.
 
 Example:  
 
@@ -59,7 +59,6 @@ is equivalent to
             return visit_assign()
         return store_messages  
 
-> The method add_message() is inherited from class *MessagesHandlerMixIn(object)* in pylint/utils.py.
 
 
 
