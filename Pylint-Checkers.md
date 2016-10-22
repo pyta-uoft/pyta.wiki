@@ -7,10 +7,13 @@
 
 ##Explain how a checker's methods are called, and why they're named `visit_*`.  
 
-In pylint/lint.py call *linter.load_plugin_modules()* -> 
-calls *module.register()* -> 
-calls *linter.register_checker(CheckerName(linter))* in pylint/lint.py -> 
-calls *self.msgs_store.register_messages(checker)* in pylint/util, where self.msgs_store = MessagesStore() -> 
+In pylint/lint.py call *linter.load_plugin_modules()* ->  
+ 
+calls *module.register()* ->  
+
+calls *linter.register_checker(CheckerName(linter))* in pylint/lint.py ->  
+
+calls *self.msgs_store.register_messages(checker)* in pylint/util, where self.msgs_store = MessagesStore() ->  
 message objects get stored in *self.msgs_store._messages* -> 
 *check()* in pylint/lint.py calls *_do_checks()* if config.jobs == 1 -> 
 *_do_checks()* calls *walker.add_checker(checker)* where *walker = utils.PyLintASTWalker(self)* 
