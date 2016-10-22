@@ -2,9 +2,11 @@
 Checkers check through the code and store errors as message objects.
 
 More information about Pylint and checkers in Pylint:
-* Pylint doc 
+* Pylint doc  
+
 > <https://pylint.readthedocs.io/en/latest/>
-* Pylint checkers files 
+* Pylint checkers files  
+
 > <https://github.com/PyCQA/pylint/tree/master/pylint/checkers>
 
 
