@@ -1,6 +1,5 @@
 #Pylint Checker note
 
-Want to discover:
 * The purpose of checkers in pylint.  
 > Checkers check through the code and store errors as message objects.
 
