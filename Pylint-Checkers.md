@@ -1,12 +1,8 @@
 #Pylint Checker note
 
 
-
-
 ## The purpose of checkers in Pylint.  
 Checkers check through the code and store errors as message objects.
-
-
 
 
 ## How are checkers used in PyTA?
@@ -15,9 +11,7 @@ When a user calls *python_ta.check_all()* to check a piece of code, linter in me
 Checker methods in checker will then be called to detect errors and store error messages.
 
 
-
-
-## How a checker's methods are called? Why they're named `visit_*`?
+## How a checker's methods are called? Why are they named `visit_*`?
 
 There are several types of checker, but Pylint mainly uses AST checkers. An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in.
 
@@ -36,9 +30,10 @@ After Checker is stored in Pylinter._checker,
 * *_do_checks()* then calls *self.check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)*   
 * *check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)* then performs a walk     
 * *walk()* in pylint/util.py walks through the ast_node and perform visit_methods that *add_checker()* collected
- 
 
-
+The files above can be found in PyCQA's github pylint repository:
+<https://github.com/PyCQA/pylint/blob/master/pylint/lint.py>
+<https://github.com/PyCQA/pylint/blob/master/pylint/utils.py>
 
 ##How an error detected by a checker is stored?
 
@@ -79,8 +74,6 @@ Go back to section **How a checker's methods are called?** when *linter.register
 When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, *register_messages()* in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
 
 When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
-
-
 
 
 ## *all* of the boilerplate that goes into writing your own custom checker.  
