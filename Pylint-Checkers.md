@@ -15,7 +15,7 @@ If we have a checker named Checker, its checker's methods are called through the
 * In pylint/lint.py call *linter.load_plugin_modules('Checker')* ->   
 * Calls *module.register()* ->    
 * Calls *linter.register_checker(Checker(linter))* in pylint/lint.py ->  
-* linter.register_checker(Checker) append Checker to self._checkers of Pylinter
+* linter.register_checker(Checker) appends Checker to self._checkers of Pylinter
 
 After Checker is stored in Pylinter._checker,  
 
