@@ -2,10 +2,8 @@
 Checkers check through the code and store errors as message objects.
 
 > More information about Pylint and checkers in Pylint:  
-
 * Pylint doc  
 <https://pylint.readthedocs.io/en/latest/>  
-
 * Pylint checkers files  
 <https://github.com/PyCQA/pylint/tree/master/pylint/checkers>
 
@@ -16,10 +14,8 @@ When a user calls *python_ta.check_all()* to check a piece of code, linter in me
 Checker methods in checker will then be called to detect errors and store error messages.
 
 > More information about python_ta.check_all() and PyTA's custom checkers:  
-
 * python_ta  
 <https://github.com/pyta-uoft/pyta/blob/master/python_ta/__init__.py>  
-
 * PyTA's custom checkers  
 <https://github.com/pyta-uoft/pyta/tree/master/python_ta/checkers>
 
@@ -45,10 +41,8 @@ After Checker is stored in Pylinter._checker,
 * *walk()* in pylint/util.py walks through the ast_node and perform visit_methods that *add_checker()* collected
 
 > The files mentioned above can be found in PyCQA's github pylint repository:  
-
 * pylint/utils.py  
 <https://github.com/PyCQA/pylint/blob/master/pylint/lint.py>  
-
 * pylint/lint.py  
 <https://github.com/PyCQA/pylint/blob/master/pylint/utils.py>
 
@@ -93,7 +87,6 @@ When *self.msgs_store.register_messages(checker)*, where self.msgs_store = Messa
 When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
 
 > For more information about the decorator check_messages():  
-
 * pylint/checkers/utils.py 
 <https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py>
 
