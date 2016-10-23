@@ -91,19 +91,22 @@ When *add_message()* is called, it gets the message information by calling *self
 <https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py>
 
 
-## All of the boilerplate that goes into writing your own custom checker.  
+## The components of a custom checker:
 
-### The components of a checker:
-#####Import statements.  
+####Import statements
     
     import astroid  
     from pylint.interfaces import IAstroidChecker  
     from pylint.checkers import BaseChecker  
     from pylint.checkers.utils import check_messages    
         
-An AST custom checker needs to get an AST representation of the module that is being checked, so we need to import astroid
+* An AST custom checker needs to get an AST representation of the module that is being checked, so we need to import astroid.
+* Different types of checkers need different interfaces. IAstroidChecker needs to be imported when implementing an AST custom checker.
+* Any custom checker is a subclass of pylint's BaseChecker.
+* check_messages() is a decorator that is mentioned in section **How an error detected by a checker is stored?**. It adds a message symbol to an attribute of visit method. 
 
-* A name. The name is being used for generating a special configuration section of the checker, in case in has provided options.  
+####Name 
+*The name is being used for generating a special configuration section of the checker, in case in has provided options.  
 
 * A message dictionary. Each checker is being used for finding problems in your code, the problems being displayed to the user through messages. The message dictionary should specify what messages the said checker is going to emit. It has the following format:
 msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
