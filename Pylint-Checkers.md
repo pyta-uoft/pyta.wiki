@@ -1,9 +1,11 @@
 ## The purpose of checkers in Pylint.  
 Checkers check through the code and store errors as message objects.
 
-> More information about Pylint and checkers in Pylint:
+> More information about Pylint and checkers in Pylint:  
+
 * Pylint doc  
-<https://pylint.readthedocs.io/en/latest/>
+<https://pylint.readthedocs.io/en/latest/>  
+
 * Pylint checkers files  
 <https://github.com/PyCQA/pylint/tree/master/pylint/checkers>
 
@@ -13,14 +15,16 @@ When a user calls *python_ta.check_all()* to check a piece of code, linter in me
 
 Checker methods in checker will then be called to detect errors and store error messages.
 
-> More information about python_ta.check_all() and PyTA's custom checkers:
+> More information about python_ta.check_all() and PyTA's custom checkers:  
+
 * python_ta  
-<https://github.com/pyta-uoft/pyta/blob/master/python_ta/__init__.py>
+<https://github.com/pyta-uoft/pyta/blob/master/python_ta/__init__.py>  
+
 * PyTA's custom checkers  
 <https://github.com/pyta-uoft/pyta/tree/master/python_ta/checkers>
 
 
-## How a checker's methods are called? Why are they named `visit_*`?
+## How are a checker's methods called? Why are they named `visit_*`?
 
 There are several types of checker, but Pylint mainly uses AST checkers. An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in.
 
@@ -40,9 +44,11 @@ After Checker is stored in Pylinter._checker,
 * *check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)* then performs a walk     
 * *walk()* in pylint/util.py walks through the ast_node and perform visit_methods that *add_checker()* collected
 
-> The files mentioned above can be found in PyCQA's github pylint repository:
+> The files mentioned above can be found in PyCQA's github pylint repository:  
+
 * pylint/utils.py  
-<https://github.com/PyCQA/pylint/blob/master/pylint/lint.py>
+<https://github.com/PyCQA/pylint/blob/master/pylint/lint.py>  
+
 * pylint/lint.py  
 <https://github.com/PyCQA/pylint/blob/master/pylint/utils.py>
 
@@ -86,7 +92,8 @@ When *self.msgs_store.register_messages(checker)*, where self.msgs_store = Messa
 
 When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
 
-> For more information about the decorator check_messages():
+> For more information about the decorator check_messages():  
+
 * pylint/checkers/utils.py 
 <https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py>
 
@@ -100,18 +107,24 @@ When *add_message()* is called, it gets the message information by calling *self
     from pylint.checkers import BaseChecker  
     from pylint.checkers.utils import check_messages    
         
-* An AST custom checker needs to get an AST representation of the module that is being checked, so we need to import astroid.
-* Different types of checkers need different interfaces. IAstroidChecker needs to be imported when implementing an AST custom checker.
-* Any custom checker is a subclass of pylint's BaseChecker.
+* An AST custom checker needs to get an AST representation of the module that is being checked, so we need to import astroid.  
+
+* Different types of checkers need different interfaces. IAstroidChecker needs to be imported when implementing an AST custom checker.  
+
+* Any custom checker is a subclass of pylint's BaseChecker.  
+
 * check_messages() is a decorator that is mentioned in section **How an error detected by a checker is stored?**. It adds a message symbol to an attribute of visit method. 
 
-###Name 
+###Name   
+
 * The name is being used for generating a special configuration section of the checker, in case in has provided options.  
 
-###Priority 
+###Priority   
+
 * The priority of the checker needs to be less than 0. Checkers are ordered by the priority, from the most negative to the most positive. If priority is greater than or equal to 0, *register_checker()* will raise an AssertionError.  
 
-###Message dictionary  
+###Message dictionary    
+
 * The message dictionary should specify what messages the said checker is going to emit. 
 
 * A message has the following format:  
@@ -119,9 +132,15 @@ msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
 
 * The message id should be a 5-digits number, prefixed with a message category. There are multiple message categories, these being C, W, E, F, R, standing for Convention, Warning, Error, Fatal and Refactoring. The rest of the 5 digits should not conflict with existing checkers and they should be consistent across the checker. For instance, the first two digits should not be different across the checker.  
 
-* The displayed message is used for displaying the message to the user, once it is emitted. The message symbol is an alias of the message id and it can be used wherever the message id can be used. The message help is used when calling pylint --help-msg.  
+* The displayed message is used for displaying the message to the user, once it is emitted.  
+
+* The message symbol is an alias of the message id and it can be used wherever the message id can be used.  
+
+* The message help is used when calling pylint --help-msg.  
  
-###Visit method that is decorated by *check_messages()*.
+###Visit method 
+
+* A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section **How are a checker's methods called? Why are they named `visit_*` ** and **How an error detected by a checker is stored?**
 
 ###Register method that registers the checker to Pylinter._checkers.
 
