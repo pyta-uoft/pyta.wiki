@@ -99,7 +99,8 @@ When *add_message()* is called, it gets the message information by calling *self
     import astroid
     from pylint.interfaces import IAstroidChecker
     from pylint.checkers import BaseChecker
-    from pylint.checkers.utils import check_messages
+    from pylint.checkers.utils import check_messages  
+    
 > An AST custom checker needs to get an AST representation of the module that's being checked, so we need to import astroid 
 
 * A name. The name is being used for generating a special configuration section of the checker, in case in has provided options.  
