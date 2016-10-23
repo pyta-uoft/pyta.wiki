@@ -142,7 +142,10 @@ msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
 
 * A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section **How are a checker's methods called? Why are they named `visit_*`** and **How an error detected by a checker is stored?**
 
-###Register method that registers the checker to Pylinter._checkers.
+###Register method 
+
+* A register method registers the checker to Pylinter._checkers. How register method is called is covered in section **How a checker's methods are called?**.  
+
 
 > Part of the components description are taken from Pylint's doc on how to write a custom checker:
 <https://pylint.readthedocs.io/en/latest/reference_guide/custom_checkers.html>
