@@ -93,8 +93,8 @@ When *add_message()* is called, it gets the message information by calling *self
 
 ## The components of a custom checker:
 
-####Import statements
-    
+###Import statements
+   
     import astroid  
     from pylint.interfaces import IAstroidChecker  
     from pylint.checkers import BaseChecker  
@@ -105,21 +105,21 @@ When *add_message()* is called, it gets the message information by calling *self
 * Any custom checker is a subclass of pylint's BaseChecker.
 * check_messages() is a decorator that is mentioned in section **How an error detected by a checker is stored?**. It adds a message symbol to an attribute of visit method. 
 
-####Name 
+###Name 
 *The name is being used for generating a special configuration section of the checker, in case in has provided options.  
 
-####Message dictionary  
+###Priority 
+* The priority of the checker needs to be less than 0. Checkers are ordered by the priority, from the most negative to the most positive. If priority >= 0, *register_checker()* wouldn't run.  
+
+###Message dictionary  
 Each checker is being used for finding problems in your code, the problems being displayed to the user through messages. The message dictionary should specify what messages the said checker is going to emit. It has the following format:
 msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
 The message id should be a 5-digits number, prefixed with a message category. There are multiple message categories, these being C, W, E, F, R, standing for Convention, Warning, Error, Fatal and Refactoring. The rest of the 5 digits should not conflict with existing checkers and they should be consistent across the checker. For instance, the first two digits should not be different across the checker.
 The displayed message is used for displaying the message to the user, once it is emitted. The message symbol is an alias of the message id and it can be used wherever the message id can be used. The message help is used when calling pylint --help-msg.  
-
-####Priority that needs to be lower than 0   
-The checkers are ordered by the priority, from the most negative to the most positive. If priority >= 0, *register_checker()* wouldn't run.  
  
-####Visit method that is decorated by *check_messages()*.
+###Visit method that is decorated by *check_messages()*.
 
-####Register method that registers the checker to Pylinter._checkers.
+###Register method that registers the checker to Pylinter._checkers.
 
 > Part of the components description are taken from Pylint's doc on how to write a custom checker:
 <https://pylint.readthedocs.io/en/latest/reference_guide/custom_checkers.html>
