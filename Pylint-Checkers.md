@@ -143,5 +143,4 @@ msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
 > Part of the components description are taken from Pylint's doc on how to write a custom checker:
 <https://pylint.readthedocs.io/en/latest/reference_guide/custom_checkers.html>
 
-Issues:
-There are some typos and inconsistency in naming style in PyTA checker files.
+
