@@ -1,4 +1,4 @@
-## Purpose of Reporters in Pylint.
+## Purpose of Reporters in Pylint
 Reporters display messages when they are available. Each of the messages can focus on a particular aspect of the project, such as number of messages by categories. Right after, a global evaluation of the code is evaluated.
 
 > Taken from pylint.readthedocs.io
@@ -19,7 +19,7 @@ For instance, the metrics report displays summaries gathered from the current ru
 https://github.com/PyCQA/pylint/tree/master/pylint/reporters
 
 
-## How are reporters used in PyTA?
+## Usage of Reporters in PyTA
 When a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called and they:
 
 * 1. Piggyback on methods in Pylinter class https://github.com/PyCQA/pylint/blob/master/pylint/lint.py
@@ -32,7 +32,7 @@ When a user calls *python_ta.check_all()* to check a piece of code, ColorReporte
 <https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters>
 
 
-## What are the methods that should be implemented for every reporter?
+## Methods that should be implemented for every reporter
 If your reporters are subclasses of BaseReporter, there are two main methods you should consider in addition to the instance method.
 
 * instance(self)
@@ -45,7 +45,7 @@ This method lets you **handle** the given msg obg. handle_message should be impl
 Essentially, what do you want to do with all the data? This is the most important method in reporters because this is a way for you to *report* what you have collected from Pylint's checkers. How do you want to display what you have collected?
 
 
-## What are the methods that can be implemented for every reporter?
+## Methods that can be implemented for every reporter
 
 
 
