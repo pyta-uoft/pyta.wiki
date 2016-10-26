@@ -1,4 +1,4 @@
-## The Purpose of reporters in Pylint.
+## Purpose of Reporters in Pylint.
 Reporters display messages when they are available. Each of the messages can focus on a particular aspect of the project, such as number of messages by categories. Right after, a global evaluation of the code is evaluated.
 
 > Taken from pylint.readthedocs.io
@@ -32,12 +32,16 @@ When a user calls *python_ta.check_all()* to check a piece of code, ColorReporte
 
 
 ## What are the methods that should be implemented for every reporter?
-If your reporters are subclasses of BaseReporter, there are two main methods you should consider implementing.
+If your reporters are subclasses of BaseReporter, there are two main methods you should consider in addition to the instance method.
+
+* instance(self)
+You should initialize an empty list here to store the messages for later use.
 
 * handle_message(self, msg)
-This method is called when msg has many properties and you want some way to sort them.
+This method lets you **handle** the given msg obg. handle_message should be implemented if msg has many properties and you need some way to sort them.
+
 * display_messages(self, layout)
-Essentially, what do you want to do with all the data? This is the most important method in reporters because you will want a way to *report* what you have collected from Pylint's checkers. How do you want to display what you have collected?
+Essentially, what do you want to do with all the data? This is the most important method in reporters because this is a way for you to *report* what you have collected from Pylint's checkers. How do you want to display what you have collected?
 
 
 ## What are the methods that can be implemented for every reporter?
@@ -45,3 +49,9 @@ Essentially, what do you want to do with all the data? This is the most importan
 
 
 ## How is a reporter notified of an error?
+As previously mentioned, when a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called, which means BaseReporter is called eventually.
+
+
+
+
+
