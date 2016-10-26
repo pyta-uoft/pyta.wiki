@@ -51,7 +51,7 @@ Essentially, what do you want to do with all the data? This is the most importan
 ## How is a reporter notified of an error?
 As previously mentioned, when a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called, which means BaseReporter is called eventually.
 
-
+<to be completed>
 
 
 
