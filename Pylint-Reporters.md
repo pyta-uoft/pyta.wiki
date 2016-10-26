@@ -21,10 +21,9 @@ https://github.com/PyCQA/pylint/tree/master/pylint/reporters
 
 ## How are reporters used in PyTA?
 When a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called and they:
-1. Piggyback on Pylint's reporter methods
-2. 
-1. Piggyback on Pylint's reporter methods
-2. Overwrite the way PyLint reports errors to messages that are easier to read (Print statement)
+
+* 1. Piggyback on methods in Pylinter class https://github.com/PyCQA/pylint/blob/master/pylint/lint.py
+* 2. Overwrite the way PyLint reports errors to messages that are easier to read (Print statement)
 
 > More information about python_ta.check_all() and PyTA's custom reporters:  
 * python_ta  
