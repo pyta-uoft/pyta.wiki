@@ -67,7 +67,7 @@ In addition to what are already shown in [BaseReporter](https://github.com/PyCQA
 * handle coding errors only
 * handle style errors only
 
-Examples implemented can be found [here](https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters).
+Examples of such implementation can be found [here](https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters).
 
 ## How is a reporter notified of an error?
 As previously mentioned, when a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called, which means BaseReporter is called eventually.
