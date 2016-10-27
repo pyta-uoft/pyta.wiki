@@ -133,7 +133,7 @@ msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
  
 ###Visit method 
 
-* A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section **** and **How an error detected by a checker is stored?**
+* A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section [How a checker's methods are called? Why are they named visit_*?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_) and **How an error detected by a checker is stored?**
 
 ###Register method 
 
