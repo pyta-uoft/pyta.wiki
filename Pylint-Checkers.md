@@ -1,4 +1,4 @@
-## The purpose of checkers in Pylint.  
+## Purpose of Checkers in Pylint  
 Checkers check through the code and store errors as message objects.
 
 > More information about Pylint and checkers in Pylint:  
@@ -91,7 +91,7 @@ When *add_message()* is called, it gets the message information by calling *self
 <https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py>
 
 
-## The components of a custom checker:
+## The Components of a Custom Checker:
 
 ###Import statements
    
