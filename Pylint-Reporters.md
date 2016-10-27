@@ -1,5 +1,5 @@
 ## Purpose of Reporters in Pylint
-Reporters display messages when they are available. Each of the messages can focus on a particular aspect of the project, such as number of messages by categories. Right after, a global evaluation of the code is evaluated.
+Reporters display messages when they are available. Each of the messages focuses on a particular aspect of the project, such as number of messages by categories. Right after, a global evaluation of the code is evaluated.
 
 > Taken from pylint.readthedocs.io
 
@@ -39,10 +39,18 @@ If your reporters are subclasses of BaseReporter, there are two main methods you
 You should initialize an empty list here to store the messages for later use.
 
 * handle_message(self, msg)
-This method lets you **handle** the given msg obg. handle_message should be implemented if msg has many properties and you need some way to sort them.
+This method lets you **handle** the given msg obg. handle_message must be overwritten from Pylint's default handle_message in your own reporter should you choose to use MessagesHandlerMixIn's very useful method add_message. This is because at the very end, the following lines are executed:
+
+    self.reporter.handle_message(
+                Message(msgid, symbol,
+                        (abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
+
+BaseReporter expects that its subclasses will each have its own handle_message function.
 
 * display_messages(self, layout)
-Essentially, what do you want to do with all the data? This is the most important method in reporters because this is a way for you to *report* what you have collected from Pylint's checkers. How do you want to display what you have collected?
+Essentially, what do you want to do with all the data? This method is a way for you to *report* what you have collected from Pylint's checkers. How do you want to display what you have collected?
+
+and the ones waiting for you to overwite.
 
 
 ## Methods that can be implemented for every reporter
@@ -52,7 +60,9 @@ Essentially, what do you want to do with all the data? This is the most importan
 ## How is a reporter notified of an error?
 As previously mentioned, when a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called, which means BaseReporter is called eventually.
 
-<to be completed>
-
-
+These are the steps from collecting errors to eventually displaying them in PyTA.
+* Under _check, current_reporter initializes ColorReporter
+* ColorReporter is set to PyLinter's reporter param
+* The checkers get to work. Please refer to [Checkers](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-an-error-detected-by-a-checker-is-stored) for more information
+* 
 
