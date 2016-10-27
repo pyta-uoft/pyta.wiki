@@ -20,7 +20,7 @@ Checker methods in checker will then be called to detect errors and store error 
 <https://github.com/pyta-uoft/pyta/tree/master/python_ta/checkers>
 
 
-## How are a checker's methods called? Why are they named `visit_*`?
+## How a checker's methods are called? Why are they named `visit_*`?
 
 There are several types of checker, but Pylint mainly uses AST checkers. An AST checker is a visitor, and should implement visit_<lowered class name> or leave_<lowered class name> methods for the nodes it’s interested in.
 
