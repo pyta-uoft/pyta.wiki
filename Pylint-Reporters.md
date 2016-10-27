@@ -22,8 +22,15 @@ https://github.com/PyCQA/pylint/tree/master/pylint/reporters
 ## Usage of Reporters in PyTA
 When a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called and they:
 
-* 1. Piggyback on methods in Pylinter class https://github.com/PyCQA/pylint/blob/master/pylint/lint.py
+* 1. Piggyback on methods in Pylint https://github.com/PyCQA/pylint/blob/master/pylint/lint.py
 * 2. Overwrite the way PyLint reports errors to messages that are easier to read (Print statement)
+
+Reporters in PyTA allow you to:
+* Print into HTML, something Pylint doesn't support anymore. It uses JSON now.
+* Differentiate between errors as they are separated into two categories (Error and Style). Errors are also visually pleasing.
+* Look at numbers and percentages, for each individual and the entire class/section.
+> An overview of the distribution, by providing the mean and the Five Number Summary (Max, Upper Quartile (Q3), Median, Lower Quartile (Q1), Min). For example, if Mean > Median, how might the graph look?
+![](http://davidmlane.com/hyperstat/pictures/positive_skew.gif)
 
 > More information about python_ta.check_all() and PyTA's custom reporters:  
 * python_ta  
