@@ -27,7 +27,7 @@ When a user calls *python_ta.check_all()* to check a piece of code, ColorReporte
 
 > More information about python_ta.check_all() and PyTA's custom reporters:  
 * python_ta  
-<https://github.com/pyta-uoft/pyta/blob/master/python_ta/__init__.py>  
+<https://github.com/pyta-uoft/pyta/blob/master/python_ta/\__init__.py>  
 * PyTA's custom reporters
 <https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters>
 
