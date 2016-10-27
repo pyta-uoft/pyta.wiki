@@ -48,6 +48,16 @@ BaseReporter expects that its subclasses will each have its own handle_message f
 * _display(self, layout)
 Essentially, what do you want to do with all the data? This should be implemented if you plan on using BaseReporter's display_reports method, which is useful for if you have a Tree. How do you want to display what you have collected? However, if you choose not to continue with BaseChecker's Tree, you could rewrite this into a "print_messages" method.
 
+Example:  
+
+    from pylint.checkers.utils import check_messages  
+        @check_messages('assigning_to_self')  
+        def visit_assign(self, node):  
+            target = node.targets[0]  
+            if isinstance(target, astroid.AssignName) and target.name == 'self':  
+                args = node.lineno  
+                self.add_message('assigning_to_self', node=node, args=args)    
+
     def display_reports(self, layout):
         """display results encapsulated in the layout tree"""
         self.section = 0
