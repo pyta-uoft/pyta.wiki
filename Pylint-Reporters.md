@@ -50,14 +50,6 @@ Essentially, what do you want to do with all the data? This should be implemente
 
 Example:  
 
-    from pylint.checkers.utils import check_messages  
-        @check_messages('assigning_to_self')  
-        def visit_assign(self, node):  
-            target = node.targets[0]  
-            if isinstance(target, astroid.AssignName) and target.name == 'self':  
-                args = node.lineno  
-                self.add_message('assigning_to_self', node=node, args=args)    
-
     def display_reports(self, layout):
         """display results encapsulated in the layout tree"""
         self.section = 0
