@@ -1,5 +1,5 @@
 ## Purpose of Reporters in Pylint
-Reporters display messages when they are available. Each of the messages focuses on a particular aspect of the project, such as number of messages by categories. Right after, a global evaluation of the code is evaluated.
+Reporters display messages when they are available. Each of the messages focuses on a particular aspect of the project, such as number of messages by categories. Right after, a global evaluation of the code is evaluated. A pylint reporter is responsible for storing and reporting error messages.
 
 > Taken from pylint.readthedocs.io
 
