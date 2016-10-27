@@ -48,7 +48,7 @@ After Checker is stored in Pylinter._checker,
 
 ##How an error detected by a checker is stored?
 
-When visit method is called, the decorator *check_messages()* in pylint.checkers.utils.py adds the message symbol string to attribute *checks_msgs* of the visit method.  
+When a visit method is called, the decorator *check_messages()* in pylint.checkers.utils.py adds the message symbol string to attribute *checks_msgs* of the visit method.  
 
 The attribute *checks_msgs* is then used by method *_is_method_enabled()* of class *PyLintASTWalker(object)*, which is used by method *add_checker()* to check if the checker's method is enabled. Only methods that are enabled are added to self.visit_events() and therefore can be called.   
 
