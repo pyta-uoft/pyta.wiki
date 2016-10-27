@@ -78,7 +78,7 @@ If an error is detected in *visit_assign()*, add_message stores the message as a
 
 But where does add_message() get all the message information from?  
 
-Go back to section **How a checker's methods are called?** <https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-are-a-checkers-methods-called-why-are-they-named-visit_> when *linter.register_checker(Checker(linter))* is called.  
+Go back to section **How a checker's methods are called?** <https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_> when *linter.register_checker(Checker(linter))* is called.  
 
 *linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, it also calls self.msgs_store.register_messages(checker) when error messages are detected in a checker.  
  
@@ -106,7 +106,7 @@ When *add_message()* is called, it gets the message information by calling *self
 
 * Any custom checker is a subclass of pylint's BaseChecker.  
 
-* check_messages() is a decorator that is mentioned in section **How an error detected by a checker is stored?**. It adds a message symbol to an attribute of visit method. 
+* check_messages() is a decorator that is mentioned in section **How an error detected by a checker is stored?** <https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-an-error-detected-by-a-checker-is-stored>. It adds a message symbol to an attribute of visit method. 
 
 ###Name   
 
