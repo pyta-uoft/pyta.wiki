@@ -29,7 +29,7 @@ If we have a checker named Checker, its checker's methods are called through the
 * In pylint/lint.py call *linter.load_plugin_modules('Checker')*  
 * Calls *module.register()*      
 * Calls *linter.register_checker(Checker(linter))* in pylint/lint.py   
-* linter.register_checker(Checker) appends Checker to self._checkers of Pylinter
+* linter.register_checker(Checker) appends Checker to self._checkers of Pylinter if the priority of Checker is less than 0
 
 After Checker is stored in Pylinter._checker,  
 
@@ -41,9 +41,9 @@ After Checker is stored in Pylinter._checker,
 * *walk()* in pylint/util.py walks through the ast_node and perform visit_methods that *add_checker()* collected
 
 > The files mentioned above can be found in PyCQA's github pylint repository:  
-* pylint/utils.py  
-<https://github.com/PyCQA/pylint/blob/master/pylint/lint.py>  
 * pylint/lint.py  
+<https://github.com/PyCQA/pylint/blob/master/pylint/lint.py>  
+* pylint/util.py  
 <https://github.com/PyCQA/pylint/blob/master/pylint/utils.py>
 
 ##How an error detected by a checker is stored?
@@ -78,7 +78,7 @@ If an error is detected in *visit_assign()*, add_message stores the message as a
 
 But where does add_message() get all the message information from?  
 
-Go back to section **How a checker's methods are called?** <https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_> when *linter.register_checker(Checker(linter))* is called.  
+Go back to section [How a checker's methods are called?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_) when *linter.register_checker(Checker(linter))* is called.  
 
 *linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, it also calls self.msgs_store.register_messages(checker) when error messages are detected in a checker.  
  
@@ -106,7 +106,7 @@ When *add_message()* is called, it gets the message information by calling *self
 
 * Any custom checker is a subclass of pylint's BaseChecker.  
 
-* check_messages() is a decorator that is mentioned in section **How an error detected by a checker is stored?** <https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-an-error-detected-by-a-checker-is-stored>. It adds a message symbol to an attribute of visit method. 
+* check_messages() is a decorator that is mentioned in section [How an error detected by a checker is stored?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-an-error-detected-by-a-checker-is-stored). It adds a message symbol to an attribute of visit method. 
 
 ###Name   
 
@@ -133,11 +133,11 @@ msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
  
 ###Visit method 
 
-* A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section [How a checker's methods are called? Why are they named visit_*?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_) and **How an error detected by a checker is stored?**
+* A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section [How a checker's methods are called? Why are they named visit_*?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_) and [How an error detected by a checker is stored?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-an-error-detected-by-a-checker-is-stored)
 
 ###Register method 
 
-* A register method registers the checker to Pylinter._checkers. How register method is called is covered in section **How a checker's methods are called?**.  
+* A register method registers the checker to Pylinter._checkers. How register method is called is covered in section [How a checker's methods are called?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_).  
 
 
 > Part of the components description are taken from Pylint's doc on how to write a custom checker:
