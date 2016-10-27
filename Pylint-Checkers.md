@@ -133,7 +133,7 @@ msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
  
 ###Visit method 
 
-* A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section **How are a checker's methods called? Why are they named `visit_*`** and **How an error detected by a checker is stored?**
+* A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section **** and **How an error detected by a checker is stored?**
 
 ###Register method 
 
