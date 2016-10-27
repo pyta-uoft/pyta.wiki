@@ -41,9 +41,9 @@ You should initialize an empty list here to store the messages for later use.
 * handle_message(self, msg)
 This method lets you **handle** the given msg obg. handle_message must be overwritten from Pylint's default handle_message in your own reporter should you choose to use MessagesHandlerMixIn's very useful method add_message. This is because at the very end, the following lines are executed:
 
-    self.reporter.handle_message(
-                Message(msgid, symbol,
-                        (abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
+    `self.reporter.handle_message(`
+                `Message(msgid, symbol,`
+                        `(abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))`
 
 BaseReporter expects that its subclasses will each have its own handle_message function.
 
