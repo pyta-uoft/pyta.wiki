@@ -52,8 +52,7 @@ Example:
                 self.add_message('assigning_to_self', node=node, args=args)    
 
 
-     self.reporter.handle_message(Message(msgid, symbol, 
-(abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
+     self.reporter.handle_message(Message(msgid, symbol, (abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
 
 BaseReporter expects that its subclasses will each have its own handle_message function.
 
