@@ -72,7 +72,10 @@ From pylint/reporters/__init__.py:
         self._display(layout)
 
 ## Methods that can be implemented for every reporter
-In addition to what are already shown in [BaseReporter](https://github.com/PyCQA/pylint/blob/master/pylint/reporters/__init__.py) and [JsonReporter](https://github.com/PyCQA/pylint/blob/master/pylint/reporters/json.py), you could have methods to:
+In addition to what are already shown in [BaseReporter](https://github.com/PyCQA/pylint/blob/master/pylint/reporters/__init__.py) and [JsonReporter](https://github.com/PyCQA/pylint/blob/master/pylint/reporters/json.py), here are some suggestions of methods you might want to consider:
+
+They can:
+
 * reset the reporter
 * print messages (as an alternative/addition to _display)
 * sort messages
