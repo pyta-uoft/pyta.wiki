@@ -48,7 +48,7 @@ From pylint/pylint/utils.py:
 BaseReporter expects that its subclasses will each have its own handle_message function.
 
 * _display(self, layout)
-Essentially, what do you want to do with all the data? This should be implemented if you plan on using BaseReporter's display_reports method, which is useful for if you have a Tree. How do you want to display what you have collected? However, if you choose not to continue with BaseChecker's Tree, you could rewrite this into a "print_messages" method.
+Essentially, what do you want to do with all the data? How do you want to display what you have collected? This should be implemented if you plan on using BaseReporter's display_reports method, which is useful for if you want to show the children in the Tree. However, if you choose not to continue with BaseChecker's Tree, you could rewrite this into a "print_messages" method.
 
 From pylint/reporters/__init__.py:  
 
@@ -76,5 +76,8 @@ These are the steps from collecting errors to eventually displaying them in PyTA
 * Under _check, current_reporter initializes ColorReporter
 * ColorReporter is set to PyLinter's reporter param
 * The checkers get to work. Please refer to [Checkers](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-an-error-detected-by-a-checker-is-stored) for more information
-* 
-
+* linter.check utilizes self.add_message 
+* self.add_message from utils.py activates handle_message, which in PyTA's case is under PlainReporter
+* PlainReporter stores the Message types like this: self.reporter.handle_message(Message(msgid, symbol,(abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
+* Then we switch back to python_ta's \_init_ and print current_reporter's messages
+* Because current_reporter is the class ColorReporter which is a subclass of PlainReporter, all of this can be accessed through ColorReporter and bam we're done!
