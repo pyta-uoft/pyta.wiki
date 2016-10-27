@@ -30,6 +30,8 @@ Reporters in PyTA allow you to:
 * Differentiate between errors as they are separated into two categories (Error and Style). Errors are also visually pleasing.
 * Look at numbers and percentages, for each individual and the entire class/section.
 > An overview of the distribution, by providing the mean and the Five Number Summary (Max, Upper Quartile (Q3), Median, Lower Quartile (Q1), Min). For example, if Mean > Median, how might the graph look?
+
+
 ![](http://davidmlane.com/hyperstat/pictures/positive_skew.gif)
 
 > More information about python_ta.check_all() and PyTA's custom reporters:  
