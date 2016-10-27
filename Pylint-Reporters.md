@@ -41,15 +41,19 @@ You should initialize an empty list here to store the messages for later use.
 * handle_message(self, msg)
 This method lets you **handle** the given msg obg. handle_message must be overwritten from Pylint's default handle_message in your own reporter should you choose to use MessagesHandlerMixIn's very useful method add_message. This is because at the very end, the following lines are executed:
 
+Example:  
+
+    from pylint.checkers.utils import check_messages  
+        @check_messages('assigning_to_self')  
+        def visit_assign(self, node):  
+            target = node.targets[0]  
+            if isinstance(target, astroid.AssignName) and target.name == 'self':  
+                args = node.lineno  
+                self.add_message('assigning_to_self', node=node, args=args)    
 
 
-    def display_reports(self, layout):
-        """display results encapsulated in the layout tree"""
-        self.section = 0
-        if hasattr(layout, 'report_id'):
-            layout.children[0].children[0].data += ' (%s)' % layout.report_id
-        self._display(layout)
-       self.reporter.handle_message(Message(msgid, symbol, (abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
+     self.reporter.handle_message(Message(msgid, symbol, 
+(abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
 
 BaseReporter expects that its subclasses will each have its own handle_message function.
 
