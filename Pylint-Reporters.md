@@ -41,14 +41,14 @@ You should initialize an empty list here to store the messages for later use.
 * handle_message(self, msg)
 This method lets you **handle** the given msg obg. handle_message must be overwritten from Pylint's default handle_message in your own reporter should you choose to use MessagesHandlerMixIn's very useful method add_message. This is because at the very end, the following lines are executed:
 
-    _self.reporter.handle_message(Message(msgid, symbol, (abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))_
+       self.reporter.handle_message(Message(msgid, symbol, (abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
 
 BaseReporter expects that its subclasses will each have its own handle_message function.
 
 * _display(self, layout)
 Essentially, what do you want to do with all the data? This should be implemented if you plan on using BaseReporter's display_reports method, which is useful for if you have a Tree. How do you want to display what you have collected? However, if you choose not to continue with BaseChecker's Tree, you could rewrite this into a "print_messages" method.
 
-Example:  
+From pylint/reporters/__init__.py:  
 
     def display_reports(self, layout):
         """display results encapsulated in the layout tree"""
