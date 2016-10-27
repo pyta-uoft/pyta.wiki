@@ -78,7 +78,7 @@ If an error is detected in *visit_assign()*, add_message stores the message as a
 
 But where does add_message() get all the message information from?  
 
-Go back to section **How a checker's methods are called?** when *linter.register_checker(Checker(linter))* is called.  
+Go back to section **How a checker's methods are called?** <https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-are-a-checkers-methods-called-why-are-they-named-visit_> when *linter.register_checker(Checker(linter))* is called.  
 
 *linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, it also calls self.msgs_store.register_messages(checker) when error messages are detected in a checker.  
  
