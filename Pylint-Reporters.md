@@ -41,19 +41,29 @@ You should initialize an empty list here to store the messages for later use.
 * handle_message(self, msg)
 This method lets you **handle** the given msg obg. handle_message must be overwritten from Pylint's default handle_message in your own reporter should you choose to use MessagesHandlerMixIn's very useful method add_message. This is because at the very end, the following lines are executed:
 
-    self.reporter.handle_message(Message(msgid, symbol, (abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))
+    _self.reporter.handle_message(Message(msgid, symbol, (abspath, path, module, obj, line or 1, col_offset or 0), msg, confidence))_
 
 BaseReporter expects that its subclasses will each have its own handle_message function.
 
-* display_messages(self, layout)
-Essentially, what do you want to do with all the data? This method is a way for you to *report* what you have collected from Pylint's checkers. How do you want to display what you have collected?
+* _display(self, layout)
+Essentially, what do you want to do with all the data? This should be implemented if you plan on using BaseReporter's display_reports method, which is useful for if you have a Tree. How do you want to display what you have collected? However, if you choose not to continue with BaseChecker's Tree, you could rewrite this into a "print_messages" method.
 
-and the ones waiting for you to overwite.
-
+    def display_reports(self, layout):
+        """display results encapsulated in the layout tree"""
+        self.section = 0
+        if hasattr(layout, 'report_id'):
+            layout.children[0].children[0].data += ' (%s)' % layout.report_id
+        self._display(layout)
 
 ## Methods that can be implemented for every reporter
+In addition to what are already shown in [BaseReporter](https://github.com/PyCQA/pylint/blob/master/pylint/reporters/__init__.py) and [JsonReporter](https://github.com/PyCQA/pylint/blob/master/pylint/reporters/json.py), you could have methods to
+* reset the reporter
+* print messages (as an alternative/addition to _display)
+* sort messages
+* handle coding errors only
+* handle style errors only
 
-
+Examples implemented can be found [here](https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters).
 
 ## How is a reporter notified of an error?
 As previously mentioned, when a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called, which means BaseReporter is called eventually.
