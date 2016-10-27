@@ -34,6 +34,9 @@ Reporters in PyTA allow you to:
 
 ![](http://davidmlane.com/hyperstat/pictures/positive_skew.gif)
 
+
+Answer: Positively skewed.
+
 > More information about python_ta.check_all() and PyTA's custom reporters:  
 * python_ta  
 <https://github.com/pyta-uoft/pyta/blob/master/python_ta/\_init_.py>  
