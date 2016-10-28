@@ -57,15 +57,16 @@ So usually you call Pylint from CMD, which means you do something like:
 
 And this makes a call to `__main__.py`, which calls `pylint.run_pylint()` (inside `__init__.py`). `run_pylint` then calls `pylint.lint.Run(sys.argv[1:])`, where `sys.argv[1:]` is every command line argument except the call to pylint itself. Unless only calling pylint for information, the last element of sys.argv is the module or filename to be linted.
 `Run` in turn loads up the PyLinter:
-	* Pre-processing (command line): the `init-hook` (standalone Python code), `rcfile`, and `load-plugins` command line options are processed first, because following parts of the program may be dependent on them. `preprocess_options` searches the arguments from `argv` for those three options, and calls their associated callback functions (as defined by `Run`) to load the values from `argv` into variables used by the linter.
-	* Initialising PyLinter: Call `PyLinter.__init__` with a series of "external" options (and option groups), as well as the `rcfile` found. 
-		* PyLinter then adds to this list of options and option groups, and amongst its other tasks (several relating to [[checkers|Pylint Checkers]] and [[reporters|Pylint Reporters]]), initialises `OptionsManagerMixIn` with the path to the `pylintrc` file.
-	* Reading into the linter: Register all checkers, plugins, help documents, etc. Then run `read_config_file()` (an `OptionsManagerMixIn` method) on the linter to read and record (but *not* run) the options in the `pylintrc` file.
-		* `OptionsManagerMixIn` is responsible for handling configurations (from both command line and `pylintrc`). Its `read_config_file` method uses a `ConfigParser` to read the `pylintrc` file, which stores the sections, keys, and values from the file in `_sections`.
-	* Pre-processing (config file): As before when pre-processing the command line options, the config file can have `init-hook` and `load-plugins` options that must be executed before any other options.
-	* Loading the linter: Call `OptionsManagerMixIn.load_config_file()` to set each option up.
-		* `load_config_file` adds every registered/read to the list of options to be followed when the linter is linting.
-	* Loading command line options: Alter configuration based on command line arguments using `load_command_line_configurations(args)`.
+
+* Pre-processing (command line): the `init-hook` (standalone Python code), `rcfile`, and `load-plugins` command line options are processed first, because following parts of the program may be dependent on them. `preprocess_options` searches the arguments from `argv` for those three options, and calls their associated callback functions (as defined by `Run`) to load the values from `argv` into variables used by the linter.
+* Initialising PyLinter: Call `PyLinter.__init__` with a series of "external" options (and option groups), as well as the `rcfile` found. 
+  * PyLinter then adds to this list of options and option groups, and amongst its other tasks (several relating to [[checkers|Pylint Checkers]] and [[reporters|Pylint Reporters]]), initialises `OptionsManagerMixIn` with the path to the `pylintrc` file.
+* Reading into the linter: Register all checkers, plugins, help documents, etc. Then run `read_config_file()` (an `OptionsManagerMixIn` method) on the linter to read and record (but *not* run) the options in the `pylintrc` file.
+  * `OptionsManagerMixIn` is responsible for handling configurations (from both command line and `pylintrc`). Its `read_config_file` method uses a `ConfigParser` to read the `pylintrc` file, which stores the sections, keys, and values from the file in `_sections`.
+* Pre-processing (config file): As before when pre-processing the command line options, the config file can have `init-hook` and `load-plugins` options that must be executed before any other options.
+* Loading the linter: Call `OptionsManagerMixIn.load_config_file()` to set each option up.
+  * `load_config_file` adds every registered/read to the list of options to be followed when the linter is linting.
+* Loading command line options: Alter configuration based on command line arguments using `load_command_line_configurations(args)`.
 
 	
 `utils.register_plugins` registers checkers and reporters (as called by the `__init__`s of checkers and reporters) by running their `register` method.
