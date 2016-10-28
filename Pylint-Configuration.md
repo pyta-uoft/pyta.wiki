@@ -2,8 +2,27 @@
 
 Pylint features can be enabled, disabled, and altered using a `pylintrc` file. This file contains configuration options that Pylint interprets using the Python standard `configparser` library. These features can also be altered when pylint is run directly from the command line, using command line arguments starting with `--`, which pylint interprets using the `optparse` library (now deprecated, replaced with `argparse`). In fact, features passed to pylint in the command line can be output as a properly-formatted `pylintrc` file using the pylint option `--generate-rcfile`.
 
+# Writing Configuration Options
 
-# Classes
+## Options in the Command Line
+
+## Options in a `pylintrc` File
+
+
+### How Pylint Finds `pylintrc` Files
+
+Pylint's `config.py` can search automatically for `pylintrc` within your computer's file system. However, pylint only checks the usual locations: 
+
+* the current directory pylint is running in, 
+* any parent directories of the current directory that contain an `__init__.py` file (that is, are recognisable by Python as package directories), 
+* the `PYLINTRC` environment variable, 
+* the user's home directory, or
+* the `etc` directory within the current directory.
+
+If the `pylintrc` file is not contained in any of the following locations, pylint should be called with the location of a `pylintrc` file explicitly stated; otherwise, pylint will use the default configuration (plus options from the command line, if any).
+
+
+# Classes that Process Configuration Options
 
 ## `PyLinter`
 
