@@ -20,7 +20,7 @@ For instance, the metrics report displays summaries gathered from the current ru
 ## Usage of Reporters in PyTA
 When a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called and they:
 
-* 1. Piggyback on methods in Pylint https://github.com/PyCQA/pylint/blob/master/pylint/lint.py
+* 1. Piggyback on methods in [Pylint](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py)
 * 2. Overwrite the way PyLint reports errors to messages that are easier to read (Print statement)
 
 Reporters in PyTA allow you to:
