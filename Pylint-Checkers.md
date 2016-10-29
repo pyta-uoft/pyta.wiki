@@ -48,9 +48,9 @@ After Checker is stored in Pylinter._checker,
 
 ##How an error detected by a checker is stored?
 
-When a visit method is called, the decorator *check_messages()* in pylint.checkers.utils.py adds the message symbol string to attribute *checks_msgs* of the visit method.  
+When a visit method is called, the decorator [check_messages()] (https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py#L298) adds the message symbol string to attribute *checks_msgs* of the visit method.  
 
-The attribute *checks_msgs* is then used by method *_is_method_enabled()* of class *PyLintASTWalker(object)*, which is used by method *add_checker()* to check if the checker's method is enabled. Only methods that are enabled are added to self.visit_events() and therefore can be called.   
+The attribute *checks_msgs* is used by method [_is_method_enabled()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L935) to check if all messages in *checks_msgs* are enables. It is then used by method [add_checker()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L957) to check if the checker's method is enabled. Only methods that are enabled are added to self.visit_events() and therefore can be called.   
 
 In the following example, the message symbol 'assigning_to_self' is passed into *check_messages()* as a parameter. The function *store_messages()* adds 'assigning_to_self' to checks_msgs of *visit_assign()* and returns *visit_assign()*. *visit_assign()* then calls *add_message()* in the end.
 
@@ -80,11 +80,11 @@ But where does add_message() get all the message information from?
 
 Go back to section [How a checker's methods are called?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_) when *linter.register_checker(Checker(linter))* is called.  
 
-*linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, it also calls self.msgs_store.register_messages(checker) when error messages are detected in a checker.  
+*linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, [it also calls self.msgs_store.register_messages(checker)] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L550) when error messages are detected in a checker.  
  
-When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, *register_messages()* in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
+When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, [register_messages()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L685) in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
 
-When *add_message()* is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
+When [add_message()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L373) is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
 
 > For more information about the decorator check_messages():  
 * pylint/checkers/utils.py 
