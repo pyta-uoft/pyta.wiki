@@ -11,7 +11,7 @@ Checkers check through the code and store errors as message objects.
 ## How are checkers used in PyTA?
 When a user calls *python_ta.check_all()* to check a piece of code, linter in method *_check()* will load the default checkers as well as PyTA's custom checkers. 
 
-Checker methods in checker will then be called to detect errors and store error messages.
+Checker methods in checker will then be called to detect errors and store error messages for reporters.
 
 > More information about python_ta.check_all() and PyTA's custom checkers:  
 * python_ta  
@@ -26,10 +26,10 @@ There are several types of checker, but Pylint mainly uses AST checkers. An AST 
 
 If we have a checker named Checker, its checker's methods are called through the following steps:  
 
-* In pylint/lint.py call *linter.load_plugin_modules('Checker')*  
-* Calls *module.register()*      
-* Calls *linter.register_checker(Checker(linter))* in pylint/lint.py   
-* linter.register_checker(Checker) appends Checker to self._checkers of Pylinter if the priority of Checker is less than 0
+* In pylint/lint.py calls [linter.load_plugin_modules('Checker')](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L460)
+* Calls the Checker's register method
+* Calls [linter.register_checker(Checker(linter))  ](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L540)
+* linter.register_checker(Checker) [appends Checker] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L546) to self._checkers of Pylinter if [the priority of Checker is less than 0] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L545)
 
 After Checker is stored in Pylinter._checker,  
 
