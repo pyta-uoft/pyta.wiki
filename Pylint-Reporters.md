@@ -13,8 +13,7 @@ For instance, the metrics report displays summaries gathered from the current ru
 * a list of external dependencies found in the code, and where they appear
 
 > More information about Pylint and reporters in Pylint:  
-* [Pylint doc](<https://pylint.readthedocs.io/en/latest/> )  
-<https://pylint.readthedocs.io/en/latest/>  
+* [Pylint doc](<https://pylint.readthedocs.io/en/latest/> )
 * [Pylint reporter files](https://github.com/PyCQA/pylint/tree/master/pylint/reporters)
 
 
