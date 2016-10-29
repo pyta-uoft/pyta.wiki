@@ -84,7 +84,7 @@ Go back to section [How a checker's methods are called?](https://github.com/pyta
  
 When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, [register_messages()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L685) in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
 
-When [add_message()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L373) is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where *check_message_id()* gets its information from *self.msgs_store._messages* and outputs the message object.
+When [add_message()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L373) is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where [check_message_id()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L734) gets its information from *self.msgs_store._messages* and outputs the message object.
 
 > For more information about the decorator check_messages():  
 * pylint/checkers/utils.py 
