@@ -38,11 +38,8 @@ Reporters in PyTA allow you to:
 Answer: Positively skewed.
 
 > More information about python_ta.check_all() and PyTA's custom reporters:  
-* python_ta  
-<https://github.com/pyta-uoft/pyta/blob/master/python_ta/\_init_.py>  
-* PyTA's custom reporters
-<https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters>
-
+* [python_ta](<https://github.com/pyta-uoft/pyta/blob/master/python_ta/\_init_.py>)
+* [PyTA's custom reporters](<https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters>)
 
 ## Methods that should be implemented for every reporter
 If your reporters are subclasses of BaseReporter, there are two main methods you should consider in addition to the instance method.
@@ -82,7 +79,7 @@ They can:
 * handle coding errors only
 * handle style errors only
 
-Examples of such implementation can be found [here](https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters).
+Examples of above 3 implementation can be found [here](https://github.com/pyta-uoft/pyta/tree/master/python_ta/reporters).
 
 ## How is a reporter notified of an error?
 As previously mentioned, when a user calls *python_ta.check_all()* to check a piece of code, ColorReporter and PlainReporter are also called, which means BaseReporter is called eventually.
