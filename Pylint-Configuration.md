@@ -31,7 +31,7 @@ Pylint's `config.py` can search automatically for `pylintrc` (or `.pylintrc`) fi
 If the `pylintrc` file is not contained in any of the following locations, Pylint should be called with the location of a `pylintrc` file explicitly stated using the `--rcfile=<config file>` option; otherwise, Pylint will use the default configuration (plus options from the command line, if any).
 
 
-# Classes that Process Configuration Options
+# Pylint Classes that Process Configuration Options
 
 ## `PyLinter`
 
@@ -48,10 +48,22 @@ Main method: `set_option`: Stores checker options in an `optparse.Values` object
 
 Extended by checkers to provide option storing and managing functionality. Checkers access the `sections` attribute defined by an `OptionsProviderMixIn` to look for options they should follow. Reporters do not inherit from `OptionsProviderMixIn`, so they cannot directly request custom options. However, the `pylintrc` example file does indicate a `msg-template` option that can be used to customise the message format that reporters output, which is accessed by `TextReporter` and `HTMLReporter` using `self.linter.config.msg_template`. Aside from this seemingly hard-coded exception though, Pylint reporters do not have a mechanism to set up custom options as checkers do.
 
+# How Python TA Uses Options
 
-# Things That Could Change
+Currently (as of Oct. 2016), Python TA has three custom checkers that have their own options (which can be altered from the default by adding to the Python TA `pylintrc` file):
 
-* `python_ta._check` does lots of things that a `pylintrc` file can do:
-  * reporter: use `--output-format=<reporter module>`
-  * level: currently sent to reporter's `print_messages`, but as mentioned on [[the reporters page|Pylint Reporters]], reporters should actually override `BaseReporter.display_messages`. Also, level is currently used to indicate "display code errors, display style errors, or all", but this should instead be given using `--disable=<category>` in `pylintrc`, where `<category>` is one of "C, W, E, F, R, standing for Convention, Warning, Error, Fatal and Refactoring" ([Pylint docs](https://pylint.readthedocs.io/en/latest/reference_guide/custom_checkers.html)).
-  * local_config_file: doesn't need to be indicated in `pylintrc`, but can be indicated in the command line using `--rcfile=<config file>`.
+* `IOFunctionChecker` options:
+  * `forbidden-io-functions`: input/output functions that must not be used in student code.
+    * Default: `input`, `print`, and `open`. 
+    * Alter this using `forbidden-io-functions=<comma-separated function names>`.
+  * `allowed-io`: forbidden input/output functions that are being overridden as allowed.
+    * Default: none.
+    * Alter this using `allowed-io=<comma-separated function names>`.
+* `ForbiddenImportChecker` options:
+  * `allowed-import-modules`: modules that are permitted to be imported by student code.
+    * Default: none (no modules allowed to be imported).
+    * Alter this using 'allowed-import-modules=<comma-separated module names>`.
+* `DynamicExecutionChecker` options:
+  * `forbidden-dynamic-exec`: dynamic execution functions that are not permitted to be called by student code.
+    * Default: `compile`, `eval`, and `exec`.
+    * Alter this using `forbidden-dynamic-exec=<comma-separated function names>`.
