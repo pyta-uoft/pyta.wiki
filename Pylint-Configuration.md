@@ -30,21 +30,28 @@ Pylint's `config.py` can search automatically for `pylintrc` (or `.pylintrc`) fi
 
 If the `pylintrc` file is not contained in any of the following locations, Pylint should be called with the location of a `pylintrc` file explicitly stated using the `--rcfile=<config file>` option; otherwise, Pylint will use the default configuration (plus options from the command line, if any).
 
+### Altering `pylintrc` Options in the Command Line
+
+Sometimes, you might need to use all the options defined in an existing `pylintrc` file, with a few alterations. This can be done in the command line:
+
+    pylint --<option-1>=<new-value-1> --<option-2>=<new-value-2> --rcfile=<current pylintrc> --generate-rcfile
+
+This will work to override the values of `option-1` and `option-2`, even if they are defined in the given `pylintrc`. However, in order for this to work, the overridden options should come *before* the `--rcfile` command in the command line.
 
 # Pylint Classes that Process Configuration Options
 
-## `PyLinter`
+## `PyLinter` [(source)](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L244)
 
 This is the main checker amongst all checkers. It overrides/extends `OptionsManagerMixIn.set_option` to add config options not internal to other checkers: `enable` and `disable`, and add a custom reporter (uses `PyLinter._load_reporter()`).
 
-## `OptionsManagerMixIn`
+## `OptionsManagerMixIn` [(source)](https://github.com/PyCQA/pylint/blob/master/pylint/config.py#L443)
 
 Extended by PyLinter to provide config file reading / option storing functionality.
 Uses `ConfigParser` to parse the `pylintrc` configuration file, if one exists.
 
 Main method: `set_option`: Stores checker options in an `optparse.Values` object `config`. This method is overridden by its subclasses that want to add options additional to the default ones (that is, by checkers). 
 
-## `OptionsProviderMixIn`
+## `OptionsProviderMixIn` [(source)](https://github.com/PyCQA/pylint/blob/master/pylint/config.py#L705)
 
 Extended by checkers to provide option storing and managing functionality. Checkers access the `sections` attribute defined by an `OptionsProviderMixIn` to look for options they should follow. Reporters do not inherit from `OptionsProviderMixIn`, so they cannot directly request custom options. However, the `pylintrc` example file does indicate a `msg-template` option that can be used to customise the message format that reporters output, which is accessed by `TextReporter` and `HTMLReporter` using `self.linter.config.msg_template`. Aside from this seemingly hard-coded exception though, Pylint reporters do not have a mechanism to set up custom options as checkers do.
 
