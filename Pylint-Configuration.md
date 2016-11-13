@@ -69,7 +69,7 @@ Currently (as of Oct. 2016), Python TA has three custom checkers that have their
 * `ForbiddenImportChecker` options:
   * `allowed-import-modules`: modules that are permitted to be imported by student code.
     * Default: none (no modules allowed to be imported).
-    * Alter this using 'allowed-import-modules=<comma-separated module names>`.
+    * Alter this using `allowed-import-modules=<comma-separated module names>`.
 * `DynamicExecutionChecker` options:
   * `forbidden-dynamic-exec`: dynamic execution functions that are not permitted to be called by student code.
     * Default: `compile`, `eval`, and `exec`.
