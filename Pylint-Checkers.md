@@ -29,12 +29,12 @@ If we have a checker named Checker, its checker's methods are called through the
 * In pylint/lint.py calls [linter.load_plugin_modules('Checker')](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L460)
 * Calls the Checker's register method
 * Calls [linter.register_checker(Checker(linter))  ](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L548)
-* linter.register_checker(Checker) [appends Checker] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L546) to [self._checkers of Pylinter] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L410) if [the priority of Checker is less than 0] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L545)
+* linter.register_checker(Checker) [appends Checker](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L546) to [self._checkers of Pylinter](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L410) if [the priority of Checker is less than 0](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L545)
 
 After Checker is stored in Pylinter._checker,  
 
-* [check()] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L726) in pylint/lint.py calls *_do_checks()* if config.jobs == 1   
-* [_do_checks()] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L823) calls *walker.add_checker(checker)* where [walker = utils.PyLintASTWalker(self)] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L926)    
+* [check()](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L726) in pylint/lint.py calls *_do_checks()* if config.jobs == 1   
+* [_do_checks()](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L823) calls *walker.add_checker(checker)* where [walker = utils.PyLintASTWalker(self)](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L926)    
 * In pylint/utils.py, add_checker() collects visit methods. A checker's methods are named visit_* because there is an [if statement that makes sure only methods that start with 'visit_' are added] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L954)  
 * *_do_checks()* then calls [self.check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L855)   
 * *check_astroid_module(ast_node, walker, rawcheckers, tokencheckers)* then [performs a walk] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L934)    
