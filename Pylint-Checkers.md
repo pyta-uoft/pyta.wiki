@@ -114,8 +114,9 @@ When [add_message()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py
 * The message dictionary should specify what messages the said checker is going to emit. 
 
 * A message has the following format:  
-```msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
-```
+    ```
+    msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
+    ```
 
 * The message id should be a 5-digits number, prefixed with a message category. There are multiple message categories, these being C, W, E, F, R, standing for Convention, Warning, Error, Fatal and Refactoring. The rest of the 5 digits should not conflict with existing checkers and they should be consistent across the checker. For instance, the first two digits should not be different across the checker.  
 
