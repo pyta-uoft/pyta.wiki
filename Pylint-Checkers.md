@@ -2,10 +2,8 @@
 Checkers check through the code and store errors as message objects.
 
 > More information about Pylint and checkers in Pylint:  
-* Pylint doc  
-<https://pylint.readthedocs.io/en/latest/>  
-* Pylint checkers files  
-<https://github.com/PyCQA/pylint/tree/master/pylint/checkers>
+* [Pylint doc](https://pylint.readthedocs.io/en/latest/)
+* [Pylint checkers files](https://github.com/PyCQA/pylint/tree/master/pylint/checkers)
 
 
 ## How are checkers used in PyTA?
@@ -14,10 +12,8 @@ When a user calls *python_ta.check_all()* to check a piece of code, linter in me
 Checker methods in checker will then be called to detect errors and store error messages for reporters.
 
 > More information about python_ta.check_all() and PyTA's custom checkers:  
-* python_ta  
-<https://github.com/pyta-uoft/pyta/blob/master/python_ta/__init__.py>  
-* PyTA's custom checkers  
-<https://github.com/pyta-uoft/pyta/tree/master/python_ta/checkers>
+* [python_ta](https://github.com/pyta-uoft/pyta/blob/master/python_ta/__init__.py)  
+* [PyTA's custom checkers](https://github.com/pyta-uoft/pyta/tree/master/python_ta/checkers)
 
 
 ## How a checker's methods are called? Why are they named `visit_*`?
@@ -41,10 +37,8 @@ After Checker is stored in Pylinter._checker,
 * [walk()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L974) walks through the ast_node and perform visit_methods that *add_checker()* collected
 
 > The files mentioned above can be found in PyCQA's github pylint repository:  
-* pylint/lint.py  
-<https://github.com/PyCQA/pylint/blob/master/pylint/lint.py>  
-* pylint/util.py  
-<https://github.com/PyCQA/pylint/blob/master/pylint/utils.py>
+* [pylint/lint.py](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py)
+* [pylint/util.py](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py)
 
 ##How an error detected by a checker is stored?
 
@@ -87,8 +81,7 @@ When *self.msgs_store.register_messages(checker)*, where self.msgs_store = Messa
 When [add_message()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L373) is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where [check_message_id()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L734) gets its information from *self.msgs_store._messages* and outputs the message object.
 
 > For more information about the decorator check_messages():  
-* pylint/checkers/utils.py 
-<https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py>
+* [pylint/checkers/utils.py](https://github.com/PyCQA/pylint/blob/master/pylint/checkers/utils.py)
 
 
 ## The Components of a Custom Checker:
@@ -131,11 +124,11 @@ msgs = {'message-id': ('displayed-message', 'message-symbol', 'message-help')}
 
 * The message help is used when calling pylint --help-msg.  
  
-###Visit method 
+### Visit method 
 
 * A visit method detects errors and is decorated by *check_messages()*. More information about visit method is covered in section [How a checker's methods are called? Why are they named visit_*?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_) and [How an error detected by a checker is stored?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-an-error-detected-by-a-checker-is-stored)
 
-###Register method 
+### Register method 
 
 * A register method registers the checker to Pylinter._checkers. How register method is called is covered in section [How a checker's methods are called?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_).  
 
