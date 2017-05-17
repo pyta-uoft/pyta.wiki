@@ -80,11 +80,11 @@ But where does add_message() get all the message information from?
 
 Go back to section [How a checker's methods are called?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-a-checkers-methods-are-called-why-are-they-named-visit_) when *linter.register_checker(Checker(linter))* is called.  
 
-*linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, [it also calls self.msgs_store.register_messages(checker)] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L550) when error messages are detected in a checker.  
+*linter.register_checker(Checker(linter))* not only appends Checker to Pylinter._checkers, [it also calls self.msgs_store.register_messages(checker)](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L550) when error messages are detected in a checker.  
  
-When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, [register_messages()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L685) in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
+When *self.msgs_store.register_messages(checker)*, where self.msgs_store = MessagesStore(), is called, [register_messages()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L685) in class MessagesStore() registers the message information and store them in *self.msgs_store._messages*.  
 
-When [add_message()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L373) is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where [check_message_id()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L734) gets its information from *self.msgs_store._messages* and outputs the message object.
+When [add_message()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L373) is called, it gets the message information by calling *self.msgs_store.check_message_id()*, where [check_message_id()](https://github.com/PyCQA/pylint/blob/master/pylint/utils.py#L734) gets its information from *self.msgs_store._messages* and outputs the message object.
 
 > For more information about the decorator check_messages():  
 * pylint/checkers/utils.py 
@@ -93,7 +93,7 @@ When [add_message()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.p
 
 ## The Components of a Custom Checker:
 
-###Import statements
+### Import statements
    
     import astroid  
     from pylint.interfaces import IAstroidChecker  
@@ -108,7 +108,7 @@ When [add_message()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.p
 
 * check_messages() is a decorator that is mentioned in section [How an error detected by a checker is stored?](https://github.com/pyta-uoft/pyta/wiki/Pylint-Checkers#how-an-error-detected-by-a-checker-is-stored). It adds a message symbol to an attribute of visit method. 
 
-###Name   
+### Name   
 
 * The name is being used for generating a special configuration section of the checker, in case in has provided options.  
 
@@ -116,7 +116,7 @@ When [add_message()] (https://github.com/PyCQA/pylint/blob/master/pylint/utils.p
 
 * The priority of the checker needs to be less than 0. Checkers are ordered by the priority, from the most negative to the most positive. If priority is greater than or equal to 0, *register_checker()* will raise an AssertionError.  
 
-###Message dictionary    
+### Message dictionary    
 
 * The message dictionary should specify what messages the said checker is going to emit. 
 
