@@ -28,7 +28,7 @@ If we have a checker named Checker, its checker's methods are called through the
 
 * In pylint/lint.py calls [linter.load_plugin_modules('Checker')](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L460)
 * Calls the Checker's register method
-* Calls [linter.register_checker(Checker(linter))  ](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L540)
+* Calls [linter.register_checker(Checker(linter))  ](https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L548)
 * linter.register_checker(Checker) [appends Checker] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L546) to [self._checkers of Pylinter] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L410) if [the priority of Checker is less than 0] (https://github.com/PyCQA/pylint/blob/master/pylint/lint.py#L545)
 
 After Checker is stored in Pylinter._checker,  
