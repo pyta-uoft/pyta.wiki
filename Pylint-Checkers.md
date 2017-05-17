@@ -51,12 +51,12 @@ In the following example, the message symbol 'assigning_to_self' is passed into 
 Example:  
 
     from pylint.checkers.utils import check_messages  
-        @check_messages('assigning_to_self')  
-        def visit_assign(self, node):  
-            target = node.targets[0]  
-            if isinstance(target, astroid.AssignName) and target.name == 'self':  
-                args = node.lineno  
-                self.add_message('assigning_to_self', node=node, args=args)    
+    @check_messages('assigning_to_self')  
+    def visit_assign(self, node):  
+        target = node.targets[0]  
+        if isinstance(target, astroid.AssignName) and target.name == 'self':  
+            args = node.lineno  
+            self.add_message('assigning_to_self', node=node, args=args)    
 
 The example above is equivalent to:
 
