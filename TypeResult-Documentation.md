@@ -6,9 +6,6 @@ When the `visit()` function of one of these `TransformVisitor` is called with an
 The `TypeInferer` object also contains as attributes a `TypeConstraints` and `TypeStore` object. 
 `TypeConstraints` is an object that contains all of the type constraints in the source program, mainly compromised of a disjoint set data structure. 
 
-contains functions that return a `TransformVisitor` object, such as `environment_transformer()` and `type_inference_transformer`. When the `visit()` function of a `TransformVisitor` is called, it is passed an astroid node, and 
-The `Module` node is passed to these `TransformVisitor` objects, and each node is augmented with an `inf_type` value, representing the inferred time. 
-
 ![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes.png)
 
 ## TypeInfo
