@@ -98,3 +98,55 @@ y = x
 ```
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g1.png)
+
+### Example 6
+
+```
+def f(a, b):
+    return a == b
+
+f('abc', True)
+```
+
+![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g2.png)
+
+### Example 7
+
+```
+x = 3
+y = x
+
+def f(a):
+    return a == 0
+
+f(y)
+```
+
+![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g3.png)
+
+
+### Example 8
+
+```
+x = 0
+
+def f(a):
+    return a + x
+
+def g(b):
+    return b + 'abc'
+
+g(f(x))
+```
+
+![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g4.png)
+
+### Example 9
+
+```
+def f(a, b):
+    if a > 0 and b:
+        a = b
+```
+
+![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g5.png)
