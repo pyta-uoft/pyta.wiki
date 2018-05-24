@@ -90,7 +90,9 @@ Calling `unify` on `a = (1, 'two')` should result in a TypeFail, where:
 - tnode2 = Tuple[str, str]
 - src_node = the Assign node representing `a = (1, 'two')`
 
-### Example 5
+## Expected Behavior: Illustrations
+
+### Example 1
 
 ```
 x = 3
@@ -99,7 +101,7 @@ y = x
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g1.png)
 
-### Example 6
+### Example 2
 
 ```
 def f(a, b):
@@ -110,7 +112,7 @@ f('abc', True)
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g2.png)
 
-### Example 7
+### Example 3
 
 ```
 x = 3
@@ -125,7 +127,7 @@ f(y)
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g3.png)
 
 
-### Example 8
+### Example 4
 
 ```
 x = 0
@@ -141,7 +143,7 @@ g(f(x))
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g4.png)
 
-### Example 9
+### Example 5
 
 ```
 def f(a, b):
