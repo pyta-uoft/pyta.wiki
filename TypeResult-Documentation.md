@@ -1,3 +1,7 @@
+## Type Inference
+Type Inference is done by a group of functions in typecheck/base.py and transforms/type_inference_visitor.py
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes.png)
+
 ## TypeInfo
 Represents the result of a successful type check operation
 
@@ -23,9 +27,6 @@ Attributes:
 - [**new**] reason: An astroid node corresponding to the expression where the current _TNode was successfully unified with its parent
 
 ## Unification
-
-
-## Type Inference
 
 ## Expected Behavior
 
