@@ -153,3 +153,17 @@ def f(a, b):
 ```
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g5.png)
+
+### Example 6
+
+Here we're assuming `+` has a signature (in Haskell style) like `a -> a -> a`
+
+```
+def f(x, y):
+    return x + y
+
+z = f(x, y) + 'abc'
+f(1, 2)
+```
+
+![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g6.png)
