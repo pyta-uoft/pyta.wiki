@@ -1,20 +1,6 @@
-Type Inference is done by a group of functions and classes in `typecheck/base.py` and `transforms/type_inference_visitor.py`
-
-A string representing the text of a source program is parsed by `astroid.parse()`, which returns an astroid `Module` node, the root node of an Abstract Syntax Tree.
-
-The class `TypeInferer` registers various functions to a `TransformVisitor` object. This `TransformVisitor` object is instantiated by calling `environment_transformer()` or `type_inference_transformer()` which each return a `TransformVisitor`.
-
-Each `TransformVisitor` has a `visit()` attribute function. When the `visit()` function is called with an astroid node as an argument, the `TransformVisitor` traverses the tree, performing the functions that have been registered to it.
-
-The `TypeInferer` object also contains as attributes a `TypeConstraints` and `TypeStore` object. 
-`TypeConstraints` is an object that contains all of the type constraints in the source program, mainly compromised of a disjoint set data structure. The nodes of this disjoint set data structure are `_TNodes`. `TypeConstraints` also contains most of the functions for creating and checking type inferences.
-
-As `type_inference_transformer.visit()` traverses the astroid tree, it augments each astroid node with the attribute `inf_type`, where our primary efforts are focused. `inf_type` is of type TypeInfo or TypeFail, which are further described below. 
-
+## Type Inference
+Type Inference is done by a group of functions in typecheck/base.py and transforms/type_inference_visitor.py
 ![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes.png)
-- Blue = AST
-- Green = TNodes
-- Red = TypeInfo, TypeFail
 
 ## TypeInfo
 Represents the result of a successful type check operation
@@ -37,8 +23,9 @@ A node in the TypeConstraints disjoint set data structure
 Attributes:
 - type: The type represented by the current _TNode
 - origin: 
-- parent: A _TNode representing this _TNode's parent in the disjoint set data structure
-- [**new**] reason: An astroid node corresponding to the expression where the current _TNode was successfully unified with its parent
+- parent (optional): A _TNode representing this _TNode's parent in the disjoint set data structure
+- [**new**] ast_node (optional): If the type of the node is a type variable, the astroid node associated with the type variable
+- [**new**] ctx_node (optional): If the node has a parent, the astroid node corresponding to the expression that led to the unification of the node with its parent.
 
 ## Unification
 
@@ -171,12 +158,12 @@ def f(a, b):
 ### Example 6
 
 ```
-def f(a):
-    b = a
-    c = b
+def f(a, b):
+    c = a
     return b + c
 
-f('abc')
-f(0)
-
+def g(x, y):
+    return f(x, y) + 'abc'
 ```
+
+![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g6.png)
