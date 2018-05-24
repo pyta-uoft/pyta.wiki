@@ -1,5 +1,3 @@
-# TypeResult Documentation
-
 ## TypeInfo
 Represents the result of a successful type check operation
 
