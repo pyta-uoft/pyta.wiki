@@ -8,9 +8,14 @@ The class `TypeInferer` registers various functions to a `TransformVisitor` obje
 Each `TransformVisitor` has a `visit()` attribute function. When the `visit()` function is called with an astroid node as an argument, the `TransformVisitor` traverses the tree, performing the functions that have been registered to it.
 
 The `TypeInferer` object also contains as attributes a `TypeConstraints` and `TypeStore` object. 
-`TypeConstraints` is an object that contains all of the type constraints in the source program, mainly compromised of a disjoint set data structure. The nodes of this disjoint set data structure are `_TNodes`. `TypeConstraints` also contains most of the functions for creating and checking type inferences. This is creating `_TNodes` and linking them with other `_TNodes` of compatible types.
+`TypeConstraints` is an object that contains all of the type constraints in the source program, mainly compromised of a disjoint set data structure. The nodes of this disjoint set data structure are `_TNodes`. `TypeConstraints` also contains most of the functions for creating and checking type inferences.
+
+As the `type_inference_visitor` traverses the astroid tree, it augments each astroid node with the attribute `inf_type`, where our primary efforts are focused. `inf_type` is of type TypeInfo or TypeFail, which are further described below. 
 
 ![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes.png)
+Blue = AST
+Green = TNodes
+Red = TypeInfo, TypeFail
 
 ## TypeInfo
 Represents the result of a successful type check operation
