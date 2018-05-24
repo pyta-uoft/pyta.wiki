@@ -25,7 +25,7 @@ Attributes:
 - origin: 
 - parent (optional): A _TNode representing this _TNode's parent in the disjoint set data structure
 - [**new**] ast_node (optional): If the type of the node is a type variable, the astroid node associated with the type variable
-- [**new**] ctx_node (optional): If the node has a parent, the astroid node corresponding to the expression that led to the unification of the node with its parent.
+- [**new**] ctx_node (optional): If the node has a parent, the astroid node corresponding to the expression that led to the unification of the node with its parent
 
 ## Unification
 
