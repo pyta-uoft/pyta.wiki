@@ -1,8 +1,12 @@
 ## Type Inference
 Type Inference is done by a group of functions in `typecheck/base.py` and `transforms/type_inference_visitor.py`
+
 A string representing the text of a source program is parsed by `astroid.parse()`, which returns an astroid `Module` node, the root node of an Abstract Syntax Tree.
+
 The class `TypeInferer` registers various functions to a `TransformVisitor` object. This `TransformVisitor` object is instantiated by calling `environment_transformer` or `type_inference_transformer` which each return a `TransformVisitor`.
+
 When the `visit()` function of one of these `TransformVisitor` is called with an astroid node as an argument, the `TransformVisitor` traverses the tree, performing the functions that have been registered to it.
+
 The `TypeInferer` object also contains as attributes a `TypeConstraints` and `TypeStore` object. 
 `TypeConstraints` is an object that contains all of the type constraints in the source program, mainly compromised of a disjoint set data structure. 
 
