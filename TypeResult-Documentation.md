@@ -156,14 +156,13 @@ def f(a, b):
 
 ### Example 6
 
-Here we're assuming `+` has a signature (in Haskell style) like `a -> a -> a`
+```
+def f(a):
+    b = a
+    c = b
+    return b + c
+
+f('abc')
+f(0)
 
 ```
-def f(x, y):
-    return x + y
-
-z = f('a', 'b') + 'c'
-f(1, 2)
-```
-
-![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g6.png)
