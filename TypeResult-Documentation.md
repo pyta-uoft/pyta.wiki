@@ -22,7 +22,7 @@ Attributes:
 - type: The type represented by the current _TNode
 - origin: 
 - parent: A _TNode representing this _TNode's parent in the disjoint set data structure
-- **new** reason: An astroid node representing the line of code on which this _TNode is associated with its parent _TNode
+- [**new**] reason: An astroid node representing the line of code on which this _TNode is associated with its parent _TNode
 
 ## Unification
 
