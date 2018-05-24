@@ -96,7 +96,7 @@ Calling `unify` on `a = (1, 'two')` should result in a TypeFail, where:
 
 ```
 x = 3
-x='abc'
+x = 'abc'
 ```
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g1.png)
