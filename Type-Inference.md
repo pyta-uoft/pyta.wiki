@@ -1,4 +1,3 @@
-## Type Inference
 Type Inference is done by a group of functions and classes in `typecheck/base.py` and `transforms/type_inference_visitor.py`
 
 A string representing the text of a source program is parsed by `astroid.parse()`, which returns an astroid `Module` node, the root node of an Abstract Syntax Tree.
