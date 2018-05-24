@@ -90,7 +90,7 @@ Calling `unify` on `a = (1, 'two')` should result in a TypeFail, where:
 
 ## Expected Behavior: Illustrations
 
-Shown below are illustrations of the anticipated disjoint-set structure for several scenarios. A directed arrow signifies the `parent` attribute of a `_TNode`. TypeFails are also shown, with dashed edges pointing to the `tnode1` and `tnode2` attributes.
+Shown below are illustrations of the anticipated disjoint-set structure for several scenarios. A directed arrow signifies the `parent` attribute of a `_TNode`. Where applicable, the resulting `TypeFail` is also shown, with dashed edges pointing to the `tnode1` and `tnode2` attributes.
 
 ### Example 1
 
