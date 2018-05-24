@@ -162,7 +162,7 @@ Here we're assuming `+` has a signature (in Haskell style) like `a -> a -> a`
 def f(x, y):
     return x + y
 
-z = f(x, y) + 'abc'
+z = f('a', 'b') + 'c'
 f(1, 2)
 ```
 
