@@ -4,16 +4,16 @@
 Represents the result of a successful type check operation
 
 Attributes:
-- type: Set to the inferred type of the associated astroid node
+- type: The inferred type of the associated astroid node
 
 ## TypeFail
 Represents the result of a failed type check operation
 
 Attributes:
-- msg: Set to a string message explaining the cause of the unification error. Will be phased out after full support for new TypeFail attributes is finished
+- msg: A string message explaining the cause of the unification error. Will be phased out after full support for new TypeFail attributes is finished.
 - src_node: The astroid node that represents the point in the code at which the error occurs
-- tnode1: The _TNode representing the first of the two types being unified
-- tnode2: The _TNode representing the second of the two types being unified 
+- tnode1: The _TNode representing the first of the two types that failed to unify
+- tnode2: The _TNode representing the second of the two types that failed to unify
 
 ## _TNode
 A node in the TypeConstraints disjoint set data structure
@@ -22,7 +22,7 @@ Attributes:
 - type: The type represented by the current _TNode
 - origin: 
 - parent: A _TNode representing this _TNode's parent in the disjoint set data structure
-- [**new**] reason: An astroid node representing the line of code on which this _TNode is associated with its parent _TNode
+- [**new**] reason: An astroid node corresponding to the expression where the current _TNode was successfully unified with its parent
 
 ## Unification
 
