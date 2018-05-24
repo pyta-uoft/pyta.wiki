@@ -12,9 +12,9 @@ The `TypeInferer` object also contains as attributes a `TypeConstraints` and `Ty
 As `type_inference_transformer.visit()` traverses the astroid tree, it augments each astroid node with the attribute `inf_type`, where our primary efforts are focused. `inf_type` is of type TypeInfo or TypeFail, which are further described below. 
 
 ![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes.png)
-Blue = AST
-Green = TNodes
-Red = TypeInfo, TypeFail
+- Blue = AST
+- Green = TNodes
+- Red = TypeInfo, TypeFail
 
 ## TypeInfo
 Represents the result of a successful type check operation
