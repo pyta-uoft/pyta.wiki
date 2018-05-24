@@ -119,7 +119,7 @@ x = 3
 y = x
 
 def f(a):
-    return a == 0
+    return a == 'abc'
 
 f(y)
 ```
