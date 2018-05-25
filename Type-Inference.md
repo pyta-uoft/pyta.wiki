@@ -68,6 +68,8 @@ Calling `unify` on `a = b` should result in a TypeFail, where:
 - tnode2 = b
 - src_node = the Assign node representing `a = b`
 
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-two-vars.png)
+
 ### Example 2
 
 ```
@@ -82,7 +84,7 @@ Calling `unify` on `f(a)` should result in a TypeFail, where:
 - tnode1 = x
 - tnode2 = a
 - src_node = the Call node representing `f(a)`
-
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-func.png)
 ### Example 3
 
 ```
@@ -101,7 +103,7 @@ Calling `unify` on `f(2, 3)` should result in a TypeFail, where:
 - tnode1 = Callable[[x], int]
 - tnode2 = Callable[[int, int], int]
 - src_node = the Call node representing `f(2, 3)`
-
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-func-args2.png)
 ### Example 4
 
 ```
