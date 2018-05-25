@@ -11,7 +11,19 @@ The `TypeInferer` object also contains as attributes a `TypeConstraints` instanc
 
 As `type_inference_transformer().visit()` traverses the astroid tree, it uses various functions from `TypeConstraints` to augment each astroid node with the attribute `inf_type`, where our primary efforts are focused. `inf_type` is of type TypeInfo or TypeFail, which are further described below. 
 
+### Example
 ![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes.png)
+```
+a = 1
+a = 'abc'
+```
+Type Inference on the example code above would result in the following:
+
+The code as a whole is parsed and represented as an astroid `Module`. A `TypeInferer` object creates `TransformVisitor` objects, and calls `visit()` on the astroid `Module`.
+
+Most of the significant Type Inference operations are performed on the two `astroid.Assign` nodes. When visiting the `a = 1` node, the variable `a` is unified with the integer `1`. In the process of unification, two `_TNode`s are created, with `~T0` representing the type of `a`. The parent of the `~T0` node is set to `int` node.
+
+When visiting the `a = 'abc'` node, there is an attempted unification of `a` and `'abc'`. The type of `a` is looked up, and found to be `~T0`, which is resolved to be an integer. As an integer and a string cannot be unified, this results in a `TypeFail`. The `TypeFail` stores the information of the two `_TNodes` of the types that could not be unified, as well as the astroid node `a = 'abc'`, as the source of the `TypeFail` error. 
 
 ## TypeInfo
 Represents the result of a successful type check operation
