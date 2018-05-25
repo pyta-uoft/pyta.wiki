@@ -1,15 +1,15 @@
 Type Inference is done by a group of functions and classes in `typecheck/base.py` and `transforms/type_inference_visitor.py`
 
-A string representing the text of a source program is parsed by `astroid.parse()`, which returns an astroid `Module` node, the root node of an Abstract Syntax Tree.
+A string representing the text of a source program is passed to `astroid.parse()`, which returns an astroid `Module`, the root node of an Abstract Syntax Tree.
 
-The class `TypeInferer` registers various functions to a `TransformVisitor` object. This `TransformVisitor` object is instantiated by calling `environment_transformer()` or `type_inference_transformer()` which each return a `TransformVisitor`.
+A `TypeInferer` object registers various functions to a `TransformVisitor` object. This `TransformVisitor` object is instantiated by calling `environment_transformer()` or `type_inference_transformer()`, which each return a `TransformVisitor`.
 
-Each `TransformVisitor` has a `visit()` attribute function. When the `visit()` function is called with an astroid node as an argument, the `TransformVisitor` traverses the tree, performing the functions that have been registered to it.
+Each `TransformVisitor` has a `visit()` attribute function. When the `visit()` function is called with `Module` as an argument, the `TransformVisitor` traverses the tree, performing the functions that have been registered to it.
 
-The `TypeInferer` object also contains as attributes a `TypeConstraints` and `TypeStore` object. 
+The `TypeInferer` object also contains as attributes a `TypeConstraints` instance and a `TypeStore` instance. 
 `TypeConstraints` is an object that contains all of the type constraints in the source program, mainly compromised of a disjoint set data structure. The nodes of this disjoint set data structure are `_TNodes`. `TypeConstraints` also contains most of the functions for creating and checking type inferences.
 
-As `type_inference_transformer.visit()` traverses the astroid tree, it augments each astroid node with the attribute `inf_type`, where our primary efforts are focused. `inf_type` is of type TypeInfo or TypeFail, which are further described below. 
+As `type_inference_transformer().visit()` traverses the astroid tree, it uses various functions from `TypeConstraints` to augment each astroid node with the attribute `inf_type`, where our primary efforts are focused. `inf_type` is of type TypeInfo or TypeFail, which are further described below. 
 
 ![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes.png)
 
