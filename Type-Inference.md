@@ -98,12 +98,14 @@ Calling `unify` on `f()` should result in a TypeFail, where:
 - tnode1 = Callable[[x], int]
 - tnode2 = Callable[[], int]
 - src_node = the Call node representing `f()`
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-func-args.png)
 
 Calling `unify` on `f(2, 3)` should result in a TypeFail, where:
 - tnode1 = Callable[[x], int]
 - tnode2 = Callable[[int, int], int]
 - src_node = the Call node representing `f(2, 3)`
-![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-func-args2.png)
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-func-args3.png)
+
 ### Example 4
 
 ```
