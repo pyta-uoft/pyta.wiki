@@ -8,24 +8,19 @@ TypeConstraints is an object that contains all of the type constraints in the so
 * parent: Optional[_TNode]
   * TNode associated with the type that this type resolves too. Only necessary if type is not concrete
   * ie. if type is ~T0, then concrete_type might be a TNode with type = int
-* adj_list: List[Tuple(_TNode, _TNode, NodeNG)]
+* adj_list: List[Tuple(_TNode, NodeNG)]
   * List of edges that contain this TNode
+  * Tuple(_TNode, NodeNG)
+    * First is the other TNode that this TNode connects to the _TNodes that are being connected
+    * Last parameter is the astroid node that gives us reason to believe these two TNodes are connected
+    * ie., in the program `x = 1`, there is an edge (TNode(x), TNode(int), NodeNG('x = 1')
 * ast_node: Optional[NodeNG]
   * The astroid Node that uses this type. Only necessary for non-concrete type nodes
   * ie. in the program `x = 1`, one TNode exists with type = ~T0, ast_node = 'x', and another TNode exists with type = int, ast_node = None
 
-
-## Edges
-* Tuple(_TNode, _TNode, NodeNG))
-  * First two parameters are the _TNodes that are being connected
-  * Last parameter is the astroid node that gives us reason to believe these two TNodes are connected
-  * ie., in the program `x = 1`, there is an edge (TNode(x), TNode(int), NodeNG('x = 1')
-
 ## TypeConstraints
 * _nodes: List[_TNode]
   * List of all TNodes
-* _edges: List[Tuple(_TNode, _TNode, NodeNG)]
-  * List of all edges
 * type_to_tnode: Dict[type, _TNode]
   * Dictionary to look up the TNode associated with any given type. This marks a significant change from the currently existing `_tvar_to_tnode` which only contains lookups for TypeVars. This also means that there will only be one TNode associated with each concrete type, another significant change.
 
