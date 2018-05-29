@@ -1,6 +1,6 @@
-An explanation of the structure and functionality of the `TypeConstraints` class in `base.py`
+Here we explain the structure and functionality of the `TypeConstraints` class in `base.py`
 
-TypeConstraints is an object that contains all of the type constraints in the source program, stored in the form of nodes and edges
+An instance of TypeConstraints represents the type constraints of a program as a graph whose nodes are the types and whose edges mark 'bound' types. Types can be concrete types like int or str, Callable[[int], int], type variables of the form TypeVar(str), or a mix of the two as in Callable[[TypeVar('~T0')], int]`. All nodes within a given graph component are constrained to have the same type (thus there can be at most one concrete type in a component).
 
 ## TNodes
 * type: type
