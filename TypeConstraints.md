@@ -15,7 +15,7 @@ An instance of TypeConstraints represents the type constraints of a program as a
   * Tuple(_TNode, NodeNG)
     * First is the other TNode that this TNode connects to the _TNodes that are being connected
     * Last parameter is the astroid node that gives us reason to believe these two TNodes are connected
-    * ie., in the program `x = 1`, there is an edge (TNode(x), TNode(int), NodeNG('x = 1')
+    * ie., in the program `x = 1`, there is a TNode(x) with an edge (TNode(int), NodeNG('x = 1')) and a TNode(int) with an edge (TNode(x), NodeNG('x = 1'))
 * ast_node: Optional[NodeNG]
   * The astroid Node that uses this type
   * Necessary for TypeVar nodes
