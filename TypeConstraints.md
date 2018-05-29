@@ -53,3 +53,28 @@ TypeConstraints is an object that contains all of the type constraints in the so
   * If performance is not affected significantly, update the TNode without a concrete type to have the same concrete type as the other
 * If both do not resolve to concrete types, create an edge between the two TNodes
 * If a new edge is created, update the adjacency list of each TNode, as well as the list of edges in TypeConstraints
+
+## Examples
+```
+a = 1
+b = a
+c = b
+```
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TNodes.png)
+
+```
+def f(a):
+    b = a
+    c = b
+    return c
+```
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TNodes-func.png)
+
+```
+def f(a):
+    b = a
+    c = b
+    c = 1
+    return c
+```
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TNodes-func-concrete.png)
