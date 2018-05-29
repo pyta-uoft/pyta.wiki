@@ -40,8 +40,7 @@ TypeConstraints is an object that contains all of the type constraints in the so
 * Add entry to `type_to_tnode`
 
 ### find(tn: _TNode) -> type:
-* Lookup t in type_to_tnode
-* If t is a TypeVar, or the TNode has no concrete_type, begin searching through adjacency lists until a concrete node is found
+* If the type of tn is a TypeVar, or tn has no concrete_type, begin searching through adjacency lists until a concrete node is found
 * Keep track of TNodes explored up until that point, and update with new concrete_type when a concrete_type is found
 * Return concrete type or None
 
