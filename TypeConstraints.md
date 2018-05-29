@@ -17,7 +17,7 @@ TypeConstraints is an object that contains all of the type constraints in the so
   * Bool indicating whether the type of this TNode is concrete
 
 ## Edges
-* Tuple(_TNode, _TNode, NodeNG)
+* Tuple(_TNode, _TNode, NodeNG))
   * First two parameters are the _TNodes that are being connected
   * Last parameter is the astroid node that gives us reason to believe these two TNodes are connected
   * ie., in the program `x = 1`, there is an edge (TNode(x), TNode(int), NodeNG('x = 1')
