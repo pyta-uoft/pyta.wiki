@@ -4,9 +4,11 @@ TypeConstraints is an object that contains all of the type constraints in the so
 
 ## TNodes
 * type: type
-  * Type associated with TNode, ie. int, str, TypeVar('~T0'), Callable[[int], int]
+  * Type associated with TNode
+  * ie. int, str, TypeVar('~T0'), Callable[[int], int]
 * parent: Optional[_TNode]
-  * TNode associated with the type that this type resolves too. Only necessary if type is not concrete
+  * TNode associated with the type that this type resolves too. Used to quickly resolve concrete types. This attribute is not set automatically, but rather updated after the first time a `find` call is done on this done. 
+  * Necessary if type is not concrete
   * ie. if type is ~T0, then concrete_type might be a TNode with type = int
 * adj_list: List[Tuple(_TNode, NodeNG)]
   * List of edges that contain this TNode
@@ -15,7 +17,8 @@ TypeConstraints is an object that contains all of the type constraints in the so
     * Last parameter is the astroid node that gives us reason to believe these two TNodes are connected
     * ie., in the program `x = 1`, there is an edge (TNode(x), TNode(int), NodeNG('x = 1')
 * ast_node: Optional[NodeNG]
-  * The astroid Node that uses this type. Only necessary for non-concrete type nodes
+  * The astroid Node that uses this type
+  * Necessary for TypeVar nodes
   * ie. in the program `x = 1`, one TNode exists with type = ~T0, ast_node = 'x', and another TNode exists with type = int, ast_node = None
 
 ## TypeConstraints
@@ -31,8 +34,9 @@ TypeConstraints is an object that contains all of the type constraints in the so
 * Add entry to `type_to_tnode`
 
 ### find(tn: _TNode) -> type:
-* If the type of tn is a TypeVar, or tn has no concrete_type, begin searching through adjacency lists until a concrete node is found
-* Keep track of TNodes explored up until that point, and update with new concrete_type when a concrete_type is found
+* If the tn has a parent node, return the type of the parent node
+* If not, then this TNode has not been visited by find before, or has not concrete type. Begin searching through adjacency lists until a node with a parent, or a concrete node is found
+* Keep track of TNodes explored up until that point, and update all of their parent values when a concrete type node is found
 * Return concrete type or None
 
 ### unify(t1: type, t2: type, ast_node: NodeNG) -> TypeResult:
