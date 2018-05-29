@@ -15,6 +15,8 @@ TypeConstraints is an object that contains all of the type constraints in the so
   * ie. in the program `x = 1`, one TNode exists with type = ~T0, ast_node = 'x', and another TNode exists with type = int, ast_node = None
 * is_concrete: bool
   * Bool indicating whether the type of this TNode is concrete
+  * _Unsure if necessary_
+
 
 ## Edges
 * Tuple(_TNode, _TNode, NodeNG))
@@ -30,8 +32,10 @@ TypeConstraints is an object that contains all of the type constraints in the so
 * type_to_tnode: Dict[type, _TNode]
   * Dictionary to look up the TNode associated with any given type. This marks a significant change from the currently existing `_tvar_to_tnode` which only contains lookups for TypeVars. This also means that there will only be one TNode associated with each concrete type, another significant change.
 * _concrete_nodes: List[_TNode]
+  * _Unsure if necessary_
 * is_adjacent(tn1: TNode, tn2: TNode) -> Tuple(_TNode, _TNode, NodeNG)
   * Helper function to determine if there is an edge between two TNodes
+  * _Unsure if necessary_
 
 ### make_set(t: type, a: NodeNG = None) -> _TNode
 * Check if TNode of type t already exists, by looking up in `type_to_tnode`, return if it exists
