@@ -44,13 +44,27 @@ Attributes:
 A node in the TypeConstraints disjoint set data structure
 
 Attributes:
-- type: The type represented by the current _TNode
-- origin: 
-- parent (optional): A _TNode representing this _TNode's parent in the disjoint set data structure
-- [**new**] ast_node (optional): The astroid node associated with the type variable
-- [**new**] ctx_node (optional): If the _TNode has a parent, the astroid node corresponding to the expression that led to the unification of the _TNode with its parent
+* type: type
+  * Type associated with TNode
+  * ie. int, str, TypeVar('~T0'), Callable[[int], int]
+* parent: Optional[_TNode]
+  * TNode associated with the type that this type resolves too. Used to quickly resolve concrete types. This attribute is not set automatically, but rather updated after the first time a `find` call is done on this done. 
+  * Necessary if type is not concrete
+  * ie. if type is ~T0, then concrete_type might be a TNode with type = int
+* adj_list: List[Tuple(_TNode, NodeNG)]
+  * List of edges that contain this TNode
+  * Tuple(_TNode, NodeNG)
+    * First is the other TNode that this TNode connects to the _TNodes that are being connected
+    * Last parameter is the astroid node that gives us reason to believe these two TNodes are connected
+    * ie., in the program `x = 1`, there is an edge (TNode(x), TNode(int), NodeNG('x = 1')
+* ast_node: Optional[NodeNG]
+  * The astroid Node that uses this type
+  * Necessary for TypeVar nodes
+  * ie. in the program `x = 1`, one TNode exists with type = ~T0, ast_node = 'x', and another TNode exists with type = int, ast_node = None
 
 ## Unification
+
+More details about the functionality of TypeConstraints can be found in [TypeConstraints](https://github.com/pyta-uoft/pyta/wiki/TypeConstraints)
 
 ## Expected Behavior
 
