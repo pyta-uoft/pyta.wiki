@@ -36,5 +36,5 @@ TypeConstraints is an object that contains all of the type constraints in the so
 * If they both resolve to the concrete type, create an edge between the nodes, and return a TypeInfo
 * If they resolve to incompatible concrete types, return a TypeFail
 * If one of the two does not resolve to a concrete type, create an edge between the two TNodes
- * If performance is not affected significantly, update the TNode without a concrete type to have the same concrete type as the other
+  * If performance is not affected significantly, update the TNode without a concrete type to have the same concrete type as the other
 * If both do not resolve to concrete types, create an edge between the two TNodes
