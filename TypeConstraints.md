@@ -34,9 +34,7 @@ An instance of TypeConstraints represents the type constraints of a program as a
 * If the tn has a parent node, return the type of the parent node.
 * If not, then this TNode has not been visited by find before, or does not have a concrete (or GenericMeta) type. Begin searching through adjacency lists until a node with either a parent attribute, a concrete type or a GenericMeta type is found.
 * Keep track of TNodes explored up until that point, and update all of their parent values when a concrete type (or GenericMeta type) node is found.
-* Return the found node if it has a concrete type.
-* If it is a GenericMeta type, recursively call find_parent on all the arguments of the type, and return a TNode for the resulting type.
-* If the search fails, return None.
+* Return the found node or None on failure.
 
 ### unify(t1: type, t2: type, ast_node: NodeNG) -> TypeResult:
 * Lookup or create a TNode associated with each of t1 and t2.
