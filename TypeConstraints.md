@@ -7,15 +7,17 @@ An instance of TypeConstraints represents the type constraints of a program as a
   * Type associated with the current _TNode
   * e.g., int, str, TypeVar('~T0'), Callable[[int], int]
 * parent: Optional[_TNode]
-  * The TNode that represents the component of the current node (usually has a concrete type, but could also have a GenericMeta type like Callable[[TypeVar('~T0')], int]). Used to quickly resolve types. This attribute is not set automatically, but rather updated after the first time a `find` call is done on this done. 
+  * TNode that represents the type that this TNode resolves to. Usually represents a concrete type, but could also represent a GenericMeta type like Callable[[TypeVar('~T0')], int]). Used to quickly lookup concrete types. This attribute is not set automatically, rather, it is updated after the first time a `find` call is done on this done.
+  * ie. if type is ~T0, then concrete_type might be a TNode with type = int
 * adj_list: List[Tuple(_TNode, NodeNG)]
   * List of tuples where each tuple is of the form (_TNode, NodeNG)
     * The first value in the pair is another TNode whose type has been unified with the type of the current TNode.
     * The second value is an astroid node that provides the 'reason' why the two types were unified.
     * For example, running type inference for the program `x = 1`, results in two TNodes being created. The TNode corresponding to `x` has an adjacency list containing (TNode(int), NodeNG('x = 1')) and the TNode corresponding to int has an adjacency list containing (TNode(TypeVar('~T0')), NodeNG('x = 1')).
 * ast_node: Optional[NodeNG]
-  * The astroid Node associated with this type
-  * Necessary for TypeVar nodes.
+  * The astroid Node that uses this type
+  * Necessary for TypeVar nodes
+  * Set to None for concrete types
   * e.g., in the program `x = 1`, one TNode exists with type = TypeVar(~T0), ast_node = 'x', and another TNode exists with type = int, ast_node = None
 
 ## TypeConstraints
