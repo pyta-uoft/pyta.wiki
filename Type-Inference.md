@@ -12,12 +12,12 @@ The `TypeInferer` object also contains as attributes a `TypeConstraints` instanc
 As `type_inference_transformer().visit()` traverses the astroid tree, it uses various functions from `TypeConstraints` to augment each astroid node with the attribute `inf_type`, where our primary efforts are focused. `inf_type` is of type TypeInfo or TypeFail, which are further described below. 
 
 ### Example
-![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes2.png)
 ```
 a = 1
 a = 'abc'
 ```
 Type Inference on the example code above would result in the following:
+![](https://github.com/justinpark715/pyta/blob/diagrams/diagrams/TypeFail-with-AST-TNodes2.png)
 
 The code as a whole is parsed and represented as an astroid `Module`. A `TypeInferer` object creates `TransformVisitor` objects, and calls `visit()` on the astroid `Module`.
 
@@ -35,38 +35,37 @@ Attributes:
 Represents the result of a failed type check operation
 
 Attributes:
-- msg: A string message explaining the cause of the unification error. Will be phased out after full support for new TypeFail attributes is finished.
+- msg: A string message explaining the cause of the unification error. Will be phased out after full support for new TypeFail attributes is finished, and error messages can be generated through information obtained through the other attributes
 - src_node: The astroid node that represents the point in the code at which the error occurs
 - tnode1: The _TNode representing the first of the two types that failed to unify
 - tnode2: The _TNode representing the second of the two types that failed to unify
 
 ## _TNode
 A node in the TypeConstraints disjoint set data structure
-
-Attributes:
 * type: type
-  * Type associated with TNode
-  * ie. int, str, TypeVar('~T0'), Callable[[int], int]
+  * Type associated with the current _TNode
+  * e.g., int, str, TypeVar('~T0'), Callable[[int], int]
 * parent: Optional[_TNode]
-  * TNode associated with the type that this type resolves too. Used to quickly resolve concrete types. This attribute is not set automatically, but rather updated after the first time a `find` call is done on this done. 
-  * Necessary if type is not concrete
+  * TNode that represents the type that this TNode resolves to. Usually represents a concrete type, but could also represent a GenericMeta type like Callable[[TypeVar('~T0')], int]). Used to quickly lookup concrete types. This attribute is not set automatically, rather, it is updated after the first time a `find` call is done on this done.
   * ie. if type is ~T0, then concrete_type might be a TNode with type = int
 * adj_list: List[Tuple(_TNode, NodeNG)]
-  * List of edges that contain this TNode
-  * Tuple(_TNode, NodeNG)
-    * First is the other TNode that this TNode connects to the _TNodes that are being connected
-    * Last parameter is the astroid node that gives us reason to believe these two TNodes are connected
-    * ie., in the program `x = 1`, there is an edge (TNode(x), TNode(int), NodeNG('x = 1')
+  * List of tuples where each tuple is of the form (_TNode, NodeNG)
+    * The first value in the pair is another TNode whose type has been unified with the type of the current TNode.
+    * The second value is an astroid node that provides the 'reason' why the two types were unified.
+    * For example, running type inference for the program `x = 1`, results in two TNodes being created. The TNode corresponding to `x` has an adjacency list containing (TNode(int), NodeNG('x = 1')) and the TNode corresponding to int has an adjacency list containing (TNode(TypeVar('~T0')), NodeNG('x = 1')).
 * ast_node: Optional[NodeNG]
   * The astroid Node that uses this type
   * Necessary for TypeVar nodes
-  * ie. in the program `x = 1`, one TNode exists with type = ~T0, ast_node = 'x', and another TNode exists with type = int, ast_node = None
+  * Set to None for concrete types
+  * e.g., in the program `x = 1`, one TNode exists with type = TypeVar(~T0), ast_node = 'x', and another TNode exists with type = int, ast_node = None
 
 ## Unification
 
 More details about the functionality of TypeConstraints can be found in [TypeConstraints](https://github.com/pyta-uoft/pyta/wiki/TypeConstraints)
 
 ## Expected Behavior
+
+Shown below are illustrations of the anticipated disjoint-set structure for several scenarios. A directed arrow signifies the `parent` attribute of a `_TNode`. Where applicable, the resulting `TypeFail` is also shown, with dashed edges pointing to the `tnode1` and `tnode2` attributes.
 
 ### Example 1
 
@@ -131,11 +130,7 @@ Calling `unify` on `a = (1, 'two')` should result in a TypeFail, where:
 - tnode2 = Tuple[str, str]
 - src_node = the Assign node representing `a = (1, 'two')`
 
-## Expected Behavior: Illustrations
-
-Shown below are illustrations of the anticipated disjoint-set structure for several scenarios. A directed arrow signifies the `parent` attribute of a `_TNode`. Where applicable, the resulting `TypeFail` is also shown, with dashed edges pointing to the `tnode1` and `tnode2` attributes.
-
-### Example 1
+### Example 5
 
 ```
 x = 3
@@ -144,7 +139,7 @@ x = 'abc'
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g1.png)
 
-### Example 2
+### Example 6
 
 ```
 def f(a, b):
@@ -155,7 +150,7 @@ f('abc', True)
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g2.png)
 
-### Example 3
+### Example 7
 
 ```
 x = 3
@@ -170,7 +165,7 @@ f(y)
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g3.png)
 
 
-### Example 4
+### Example 8
 
 ```
 x = 0
@@ -186,7 +181,7 @@ g(f(x))
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g4.png)
 
-### Example 5
+### Example 9
 
 ```
 def f(a, b):
@@ -196,7 +191,7 @@ def f(a, b):
 
 ![](https://github.com/simeonkr/pyta/blob/typecheck-doc/python_ta/typecheck/doc-img/g5.png)
 
-### Example 6
+### Example 10
 
 ```
 def f(a, b):
