@@ -26,26 +26,26 @@ An instance of TypeConstraints represents the type constraints of a program as a
 * type_to_tnode: Dict[type, _TNode]
   * Dictionary to look up the TNode associated with any given type. This marks a significant change from the currently existing `_tvar_to_tnode` which only contains lookups for TypeVars. This also means that there will only be one TNode associated with each concrete type, another significant change.
 
-### make_set(t: type, a: NodeNG = None) -> _TNode
-* Check if TNode of type t already exists, by looking up in `type_to_tnode`, return if it exists.
-* Create TNode with type = t, adj_list = None, concrete_type = None, self.ast_node = a
-* Set concrete_type if applicable.
-* Add entry to `type_to_tnode`.
+### make_set(t: type, a: NodeNG = None, add_to_nodes=True) -> _TNode
+* If add_to_nodes is set to true:
+  * Create TNode with type = t, adj_list = None, concrete_type = None, self.ast_node = a
+  * Set concrete_type if applicable.
+  * Add entry to `type_to_tnode`
 
 ### find_parent(tn: _TNode) -> type:
-* If the tn has a parent node, return the type of the parent node.
-* If not, then this TNode has not been visited by find before, or does not have a concrete (or GenericMeta) type. Begin searching through adjacency lists until a node with either a parent attribute, a concrete type or a GenericMeta type is found.
-* Keep track of TNodes explored up until that point, and update all of their parent values when a concrete type (or GenericMeta type) node is found.
+* If the TNode has a parent node, return the type of the parent node.
+* If not, begin searching through adjacency lists using breadth-first search until a node with a parent attribute set to a TNode is found
+* Keep track of TNodes explored up until that point, and update all of their parent values to the newly found TNode
 * Return the found node or None on failure.
 
 ### unify(t1: type, t2: type, ast_node: NodeNG) -> TypeResult:
 * Lookup or create a TNode associated with each of t1 and t2.
 * Call find_parent on both, and see if either can be resolved to a concrete type.
-* If they both resolve to the same concrete type, return a TypeInfo object containing that type.
+* If they both resolve to the same concrete type, return a TypeInfo object containing that type, and create edges between the TNodes for t1 and t2
+  * If both resolve to GenericMeta types, first make sure the two types are compatible (e.g., both are Callable types) and have the same number of arguments. Then recursively call unify on the arguments of both types.
 * If they resolve to incompatible concrete types, return a TypeFail object containing the two nodes and the ast_node (as the src_node).
 * If at least one of the types resolves to a TypeVar (find did not succeed for that TNode), create an edge between the two TNodes (by updating the adjacency lists of both TNodes).
   * If find succeeded on one of the TNodes, update the parent attribute of the other TNode.
-* If both resolve to GenericMeta types, first make sure the two types are compatible (e.g., both are Callable types) and have the same number of arguments. Then recursively call unify on the arguments of both types.
 
 ## Examples
 ```
