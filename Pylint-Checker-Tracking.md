@@ -39,7 +39,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - eval-used (W0123): good
 - exec-used (W0122): good
 - confusing-with-statement (W0124): good
-- using-constant-test (W0125): disabled (superceded by E9902)
+- using-constant-test (W0125): *create*
 - missing-parentheses-for-call-in-test (W0126): good
 - self-assigning-variable (W0127): good
 - redeclared-assigned-name (W0128): *create*
