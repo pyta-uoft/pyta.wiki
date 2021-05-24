@@ -29,7 +29,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unreachable (W0101): good
 - dangerous-default-value (W0102): good
 - pointless-statement (W0104): good
-- pointless-string-statement (W0105): *create*
+- pointless-string-statement (W0105): good
 - expression-not-assigned (W0106): good
 - unnecessary-pass (W0107): good
 - unnecessary-lambda (W0108): good
@@ -39,7 +39,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - eval-used (W0123): good
 - exec-used (W0122): good
 - confusing-with-statement (W0124): good
-- using-constant-test (W0125): *create*
+- using-constant-test (W0125): good
 - missing-parentheses-for-call-in-test (W0126): good
 - self-assigning-variable (W0127): good
 - redeclared-assigned-name (W0128): *create*
