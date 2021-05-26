@@ -222,7 +222,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - consider-using-generator (R1728): disabled
 - consider-using-min-builtin (R1730): disabled
 - consider-using-max-builtin (R1731): disabled
-- consider-using-with (R1732): *create*
+- consider-using-with (R1732): good
 - unneeded-not (C0113): good
 - consider-using-enumerate (C0200): good
 - consider-iterating-dictionary (C0201): good
@@ -253,7 +253,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - bad-string-format-type (E1307): good
 - bad-str-strip-call (E1310): good
 - bad-format-string-key (W1300): disabled
-- unused-format-string-key (W1301): *create*
+- unused-format-string-key (W1301): disabled
 - bad-format-string (W1302): disabled
 - missing-format-argument-key (W1303): good
 - unused-format-string-argument (W1304): good
