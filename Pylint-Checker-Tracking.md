@@ -144,7 +144,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - bad-indentation (W0311): good
 - ~~mixed-indentation (W0312): good~~ (removed in pylint 2.6)
 - line-too-long (C0301): good
-- too-many-lines (C0302): *create*
+- too-many-lines (C0302): good
 - trailing-whitespace (C0303): good
 - missing-final-newline (C0304): good
 - multiple-statements (C0321): good
@@ -170,7 +170,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - ungrouped-imports (C0412): good
 - wrong-import-position (C0413): good
 - useless-import-alias (C0414): good
-- import-outside-toplevel (C0415): *create*
+- import-outside-toplevel (C0415): good
 
 ## Logging checker
 
@@ -217,7 +217,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - no-else-break (R1723): good
 - no-else-continue (R1724): good
 - super-with-arguments (R1725): *create*
-- simplifiable-condition (R1726): *create*
+- simplifiable-condition (R1726): good
 - condition-evals-to-constant (R1727): *create*
 - consider-using-generator (R1728): disabled
 - consider-using-min-builtin (R1730): disabled
@@ -285,7 +285,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unsupported-assignment-operation (E1137): good
 - repeated-keyword (E1132): disabled
 - not-an-iterable (E1133): good
-- not-a-mapping (E1134): *create*
+- not-a-mapping (E1134): good
 - unsupported-membership-test (E1135): good
 - unsubscriptable-object (E1136): good
 - unsupported-delete-operation (E1138): good
