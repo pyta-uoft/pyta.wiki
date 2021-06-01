@@ -216,9 +216,9 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unnecessary-comprehension (R1721): improve message
 - no-else-break (R1723): good
 - no-else-continue (R1724): good
-- super-with-arguments (R1725): *create*
+- super-with-arguments (R1725): good
 - simplifiable-condition (R1726): good
-- condition-evals-to-constant (R1727): *create*
+- condition-evals-to-constant (R1727): good
 - consider-using-generator (R1728): disabled
 - consider-using-min-builtin (R1730): disabled
 - consider-using-max-builtin (R1731): disabled
