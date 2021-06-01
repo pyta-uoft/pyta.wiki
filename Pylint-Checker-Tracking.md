@@ -315,7 +315,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unused-wildcard-import (W0614): disabled
 - redefined-outer-name (W0621): good
 - redefined-builtin (W0622): good
-- redefine-in-handler (W0623): *create*
+- redefine-in-handler (W0623): remove (it no longer seems to be checked in pylint)
 - undefined-loop-variable (W0631): good
 - unbalanced-tuple-unpacking (W0632): good
 - cell-var-from-loop (W0640): disabled
