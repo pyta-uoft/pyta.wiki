@@ -42,7 +42,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - using-constant-test (W0125): good
 - missing-parentheses-for-call-in-test (W0126): good
 - self-assigning-variable (W0127): good
-- redeclared-assigned-name (W0128): *create*
+- redeclared-assigned-name (W0128): good
 - comparison-with-callable (W0143): improve message
 - lost-exception (W0150): disabled
 - nan-comparison (W0177): disabled
