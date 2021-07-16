@@ -72,6 +72,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - inconsistent-mro (E0240): disabled
 - duplicate-bases (E0241): good
 - class-variable-slots-conflict (E0242): disabled
+- invalid-class-object (E0243): disabled
 - non-iterator-returned (E0301): good
 - unexpected-special-method-signature (E0302): good
 - invalid-length-returned (E0303): good
@@ -96,6 +97,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - non-parent-init-called (W0233): good
 - useless-super-delegation (W0235): disabled
 - invalid-overridden-method (W0236): disabled
+- unused-private-member (W0238): disabled
 - no-self-use (R0201): good
 - no-classmethod-decorator (R0202): disabled
 - no-staticmethod-decorator (R0203): disabled
@@ -165,6 +167,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - preferred-module (W0407): disabled
 - misplaced-future (W0410): good
 - cyclic-import (R0401): good
+- consider-using-from-import (R0402): *create*
 - multiple-imports (C0410): good
 - wrong-import-order (C0411): good
 - ungrouped-imports (C0412): good
@@ -223,9 +226,12 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - consider-using-min-builtin (R1730): disabled
 - consider-using-max-builtin (R1731): disabled
 - consider-using-with (R1732): good
+- unnecessary-dict-index-lookup (R1733): *create*
 - unneeded-not (C0113): good
-- consider-using-enumerate (C0200): good
+- consider-using-enumerate (C0200): disabled
 - consider-iterating-dictionary (C0201): good
+- consider-using-dict-items (C0206): disabled
+- use-maxsplit-arg (C0207): disabled
 - len-as-condition (C1801): good
 
 ## Stdlib checker
@@ -240,6 +246,9 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - invalid-envvar-default (W1508): disabled
 - subprocess-popen-preexec-fn (W1509): disabled
 - subprocess-run-check (W1510): disabled
+- deprecated-argument (W1511): disabled
+- deprecated-class (W1512): disabled
+- deprecated-decorator (W1513): disabled
 
 ## String checker
 
@@ -292,6 +301,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - invalid-metaclass (E1139): disabled
 - unhashable-dict-key (E1140): good
 - dict-iter-missing-items (E1141): good
+- await-outside-async (E1142): disabled
 - keyword-arg-before-vararg (W1113): disabled
 - arguments-out-of-order (W1114): good
 - non-str-assignment-to-dunder-name (W1115): disabled
@@ -303,6 +313,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - undefined-variable (E0602): good
 - undefined-all-variable (E0603): disabled
 - invalid-all-object (E0604): disabled
+- invalid-all-format (E0605): disabled
 - no-name-in-module (E0611): good
 - unpacking-non-sequence (E0633): good
 - global-variable-undefined (W0601): disabled
