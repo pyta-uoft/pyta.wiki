@@ -47,7 +47,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - lost-exception (W0150): disabled
 - nan-comparison (W0177): disabled
 - assert-on-tuple (W0199): good
-- forgotten-debug-statement (W1515): to be reviewed
+- forgotten-debug-statement (W1515): *create*
 - literal-comparison (R0123): good
 - comparison-with-itself (R0124): good
 - invalid-name (C0103): good
@@ -228,14 +228,14 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - consider-using-max-builtin (R1731): disabled
 - consider-using-with (R1732): good
 - unnecessary-dict-index-lookup (R1733): *create*
-- use-list-literal (R1734): to be reviewed
-- use-dict-literal (R1735): to be reviewed
+- use-list-literal (R1734): *create*
+- use-dict-literal (R1735): *create*
 - unneeded-not (C0113): good
 - consider-using-enumerate (C0200): disabled
 - consider-iterating-dictionary (C0201): good
 - consider-using-dict-items (C0206): disabled
 - use-maxsplit-arg (C0207): disabled
-- use-sequence-for-iteration (C0208): to be reviewed
+- use-sequence-for-iteration (C0208): disabled
 - len-as-condition (C1801): good
 
 ## Stdlib checker
@@ -253,6 +253,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - deprecated-argument (W1511): disabled
 - deprecated-class (W1512): disabled
 - deprecated-decorator (W1513): disabled
+- unspecified-encoding (W1514): disabled
 
 ## String checker
 
@@ -276,10 +277,10 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - implicit-str-concat (W1404): good
 - format-combined-specification (W1305): good
 - duplicate-string-formatting-argument (W1308): good
-- format-string-without-interpolation (W1310): to be reviewed
+- format-string-without-interpolation (W1310): *create*
 - anomalous-backslash-in-string (W1401): good
 - anomalous-unicode-escape-in-string (W1402): good
-- redundant-u-string-prefix (W1406): to be reviewed
+- redundant-u-string-prefix (W1406): disabled
 
 ## Typecheck checker
 
