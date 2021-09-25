@@ -168,7 +168,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - preferred-module (W0407): disabled
 - misplaced-future (W0410): good
 - cyclic-import (R0401): good
-- consider-using-from-import (R0402): *create*
+- consider-using-from-import (R0402): good
 - multiple-imports (C0410): good
 - wrong-import-order (C0411): good
 - ungrouped-imports (C0412): good
