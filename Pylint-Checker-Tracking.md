@@ -236,7 +236,9 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - consider-using-dict-items (C0206): disabled
 - use-maxsplit-arg (C0207): disabled
 - use-sequence-for-iteration (C0208): disabled
-- len-as-condition (C1801): good
+- consider-using-f-string (C0209): *create*
+- use-implicit-booleaness-not-len (C1802): good
+- use-implicit-booleaness-not-comparison (C1803): disabled
 
 ## Stdlib checker
 
@@ -339,3 +341,12 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - cell-var-from-loop (W0640): disabled
 - possibly-unused-variable (W0641): improve message (but investigate relationship with E9969)
 - self-cls-assignment (W0642): good
+
+## Threading checker
+
+- useless-with-lock (W2101): disabled
+
+## Unsupported Version checker
+
+- using-f-string-in-unsupported-version (W1601): disabled
+- using-final-decorator-in-unsupported-version (W1602): disabled
