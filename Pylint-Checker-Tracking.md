@@ -245,7 +245,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - consider-using-dict-items (C0206): disabled
 - use-maxsplit-arg (C0207): disabled
 - use-sequence-for-iteration (C0208): disabled
-- consider-using-f-string (C0209): *create*
+- consider-using-f-string (C0209): good
 - use-implicit-booleaness-not-len (C1802): good
 - use-implicit-booleaness-not-comparison (C1803): disabled
 
