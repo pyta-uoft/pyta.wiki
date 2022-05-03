@@ -52,6 +52,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - comparison-with-itself (R0124): good
 - invalid-name (C0103): good
 - disallowed-name (C0104): good  (renamed from blacklisted-name in Pylint 2.8)
+- typevar-name-incorrect-variance (C0105): disabled
 - empty-docstring (C0112): good
 - missing-module-docstring (C0114): good
 - missing-function-docstring (C0116): good
@@ -59,6 +60,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - singleton-comparison (C0121): good
 - misplaced-comparison-constant (C0122): disabled
 - unidiomatic-typecheck (C0123): good
+- typevar-double-variance (C0131): disabled
 
 ## Classes checker
 
@@ -99,6 +101,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - useless-super-delegation (W0235): disabled
 - invalid-overridden-method (W0236): disabled
 - unused-private-member (W0238): disabled
+- redefined-slots-in-subclass (W0244): disabled
 - no-self-use (R0201): good
 - no-classmethod-decorator (R0202): disabled
 - no-staticmethod-decorator (R0203): disabled
@@ -190,6 +193,12 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - fixme (W0511): good
 - use-symbolic-message-instead (I0023): disabled
 
+## Modified Iteration checker
+
+- modified-iterating-list (W4701): *create*
+- modified-iterating-dict (E4702): *create*
+- modified-iterating-set (E4703): *create*
+
 ## Newstyle checker
 
 - bad-super-call (E1003): good
@@ -256,6 +265,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - deprecated-class (W1512): disabled
 - deprecated-decorator (W1513): disabled
 - unspecified-encoding (W1514): disabled
+- method-cache-max-size-none (W1518): disabled
 
 ## String checker
 
@@ -350,3 +360,18 @@ This page tracks the status of the Pylint checks used by PythonTA.
 
 - using-f-string-in-unsupported-version (W1601): disabled
 - using-final-decorator-in-unsupported-version (W1602): disabled
+
+## Unnecessary Ellipses checker
+
+- unnecessary-ellipsis (W2301): *create*
+
+## Unicode checker
+
+- bidirectional-unicode (E2502): disabled
+- invalid-character-backspace (E2510): disabled
+- invalid-character-carriage-return (E2511): disabled
+- invalid-character-sub (E2512): disabled
+- invalid-character-esc (E2513): disabled
+- invalid-character-nul (E2514): disabled
+- invalid-character-zero-width-space (E2515): disabled
+- bad-file-encoding (C2503): *create*
