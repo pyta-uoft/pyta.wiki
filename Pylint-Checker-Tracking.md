@@ -195,9 +195,9 @@ This page tracks the status of the Pylint checks used by PythonTA.
 
 ## Modified Iteration checker
 
-- modified-iterating-list (W4701): *create*
-- modified-iterating-dict (E4702): *create*
-- modified-iterating-set (E4703): *create*
+- modified-iterating-list (W4701): good
+- modified-iterating-dict (E4702): good
+- modified-iterating-set (E4703): good
 
 ## Newstyle checker
 
@@ -363,7 +363,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 
 ## Unnecessary Ellipses checker
 
-- unnecessary-ellipsis (W2301): *create*
+- unnecessary-ellipsis (W2301): good
 
 ## Unicode checker
 
@@ -374,4 +374,4 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - invalid-character-esc (E2513): disabled
 - invalid-character-nul (E2514): disabled
 - invalid-character-zero-width-space (E2515): disabled
-- bad-file-encoding (C2503): *create*
+- bad-file-encoding (C2503): good
