@@ -35,7 +35,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unnecessary-lambda (W0108): good
 - duplicate-key (W0109): good
 - duplicate-value (W0130): *create*
-- assign-to-new-keyword (W0111): disabled
+- assign-to-new-keyword (W0111): disabled (removed in Pylint 2.14)
 - useless-else-on-loop (W0120): disabled
 - eval-used (W0123): good
 - exec-used (W0122): good
@@ -59,7 +59,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - missing-function-docstring (C0116): good
 - missing-class-docstring (C0115): good
 - singleton-comparison (C0121): good
-- misplaced-comparison-constant (C0122): disabled
+- misplaced-comparison-constant (C2201): disabled
 - unidiomatic-typecheck (C0123): good
 - typevar-double-variance (C0131): disabled
 - typevar-name-mismatch (C0132): disabled
@@ -97,7 +97,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - attribute-defined-outside-init (W0201): good
 - bad-staticmethod-argument (W0211): good
 - protected-access (W0212): good
-- no-init (W0232): disabled
+- no-init (W0232): disabled (removed in Pylint 2.14)
 - arguments-differ (W0221): good
 - signature-differs (W0222): good
 - abstract-method (W0223): good
@@ -107,7 +107,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - invalid-overridden-method (W0236): disabled
 - unused-private-member (W0238): disabled
 - redefined-slots-in-subclass (W0244): disabled
-- no-self-use (R0201): good
+- no-self-use (R0201): good (removed in Pylint 2.14, but could be added as optional extension)
 - no-classmethod-decorator (R0202): disabled
 - no-staticmethod-decorator (R0203): disabled
 - useless-object-inheritance (R0205): good
