@@ -34,6 +34,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unnecessary-pass (W0107): good
 - unnecessary-lambda (W0108): good
 - duplicate-key (W0109): good
+- duplicate-value (W0130): *create*
 - assign-to-new-keyword (W0111): disabled
 - useless-else-on-loop (W0120): disabled
 - eval-used (W0123): good
@@ -61,6 +62,8 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - misplaced-comparison-constant (C0122): disabled
 - unidiomatic-typecheck (C0123): good
 - typevar-double-variance (C0131): disabled
+- typevar-name-mismatch (C0132): disabled
+- comparison-of-constants (R0133): *create*
 
 ## Classes checker
 
@@ -76,6 +79,8 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - duplicate-bases (E0241): good
 - class-variable-slots-conflict (E0242): disabled
 - invalid-class-object (E0243): disabled
+- invalid-enum-extension (E0244): disabled
+- super-without-brackets (W0245): *create*
 - non-iterator-returned (E0301): good
 - unexpected-special-method-signature (E0302): good
 - invalid-length-returned (E0303): good
@@ -179,6 +184,11 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - useless-import-alias (C0414): good
 - import-outside-toplevel (C0415): good
 
+## Lambda-Expressions checker
+
+- unnecessary-lambda-assignment (C3001): disabled
+- unnecessary-direct-lambda-call (C3002): disabled
+
 ## Logging checker
 
 - logging-unsupported-format (E1200): disabled
@@ -239,6 +249,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unnecessary-dict-index-lookup (R1733): good
 - use-list-literal (R1734): good
 - use-dict-literal (R1735): good
+- unnecessary-list-index-lookup (R1736): *create*
 - unneeded-not (C0113): good
 - consider-using-enumerate (C0200): disabled
 - consider-iterating-dictionary (C0201): good
@@ -351,6 +362,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - cell-var-from-loop (W0640): disabled
 - possibly-unused-variable (W0641): improve message (but investigate relationship with E9969)
 - self-cls-assignment (W0642): good
+- potential-index-error (E0643): *create*
 
 ## Threading checker
 
@@ -360,6 +372,10 @@ This page tracks the status of the Pylint checks used by PythonTA.
 
 - using-f-string-in-unsupported-version (W1601): disabled
 - using-final-decorator-in-unsupported-version (W1602): disabled
+
+## Unnecessary Dunder Call checker
+
+- unnecessary-dunder-call (C2801): disabled
 
 ## Unnecessary Ellipses checker
 
