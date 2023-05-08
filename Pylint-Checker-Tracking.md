@@ -44,6 +44,8 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - missing-parentheses-for-call-in-test (W0126): good
 - self-assigning-variable (W0127): good
 - redeclared-assigned-name (W0128): good
+- named-expr-without-context (W0131): disabled
+- pointless-exception-statement (W0133): *create*
 - comparison-with-callable (W0143): improve message
 - lost-exception (W0150): disabled
 - nan-comparison (W0177): disabled
@@ -97,6 +99,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - attribute-defined-outside-init (W0201): good
 - bad-staticmethod-argument (W0211): good
 - protected-access (W0212): good
+- implicit-flag-alias (W0213): disabled
 - no-init (W0232): disabled (removed in Pylint 2.14)
 - arguments-differ (W0221): good
 - signature-differs (W0222): good
@@ -142,13 +145,13 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - notimplemented-raised (E0711): good
 - catching-non-exception (E0712): good
 - bare-except (W0702): good
-- broad-except (W0703): good
 - duplicate-except (W0705): good
 - try-except-raise (W0706): good
 - binary-op-exception (W0711): good
 - raising-format-tuple (W0715): good
 - wrong-exception-operation (W0716): good
-
+- broad-exception-caught (W0718): good
+- broad-exception-raised (W0719): *create*
 ## Format checker
 
 - unnecessary-semicolon (W0301): good
@@ -183,6 +186,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - wrong-import-position (C0413): good
 - useless-import-alias (C0414): good
 - import-outside-toplevel (C0415): good
+- shadowed-import (W0416): *create*
 
 ## Lambda-Expressions checker
 
@@ -263,6 +267,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 ## Stdlib checker
 
 - invalid-envvar-value (E1507): disabled
+- singledispatch-method (E1519): disabled
 - bad-open-mode (W1501): good
 - boolean-datetime (W1502): disabled
 - redundant-unittest-assert (W1503): disabled
@@ -332,6 +337,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unhashable-dict-key (E1140): good
 - dict-iter-missing-items (E1141): good
 - await-outside-async (E1142): disabled
+- invalid-slice-step (E1144): *create*
 - keyword-arg-before-vararg (W1113): disabled
 - arguments-out-of-order (W1114): good
 - non-str-assignment-to-dunder-name (W1115): disabled
@@ -363,6 +369,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - possibly-unused-variable (W0641): improve message (but investigate relationship with E9969)
 - self-cls-assignment (W0642): good
 - potential-index-error (E0643): *create*
+- unbalanced-dict-unpacking (W0644): *create*
 
 ## Threading checker
 
@@ -391,3 +398,16 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - invalid-character-nul (E2514): disabled
 - invalid-character-zero-width-space (E2515): disabled
 - bad-file-encoding (C2503): good
+
+## Method args checker
+
+- missing-timeout (W3101): disabled
+- positional-only-arguments-expected (E3102): disabled
+
+## Nested Min-Max checker
+
+- nested-min-max (W3301): *create*
+
+## Bad Chained Comparison
+
+- bad-chained-comparison (W3601): *create*
