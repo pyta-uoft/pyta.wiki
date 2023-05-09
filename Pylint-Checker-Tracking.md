@@ -34,7 +34,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unnecessary-pass (W0107): good
 - unnecessary-lambda (W0108): good
 - duplicate-key (W0109): good
-- duplicate-value (W0130): *create*
+- duplicate-value (W0130): good
 - assign-to-new-keyword (W0111): disabled (removed in Pylint 2.14)
 - useless-else-on-loop (W0120): disabled
 - eval-used (W0123): good
@@ -65,7 +65,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unidiomatic-typecheck (C0123): good
 - typevar-double-variance (C0131): disabled
 - typevar-name-mismatch (C0132): disabled
-- comparison-of-constants (R0133): *create*
+- comparison-of-constants (R0133): good
 
 ## Classes checker
 
@@ -82,7 +82,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - class-variable-slots-conflict (E0242): disabled
 - invalid-class-object (E0243): disabled
 - invalid-enum-extension (E0244): disabled
-- super-without-brackets (W0245): *create*
+- super-without-brackets (W0245): good
 - non-iterator-returned (E0301): good
 - unexpected-special-method-signature (E0302): good
 - invalid-length-returned (E0303): good
@@ -253,7 +253,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unnecessary-dict-index-lookup (R1733): good
 - use-list-literal (R1734): good
 - use-dict-literal (R1735): good
-- unnecessary-list-index-lookup (R1736): *create*
+- unnecessary-list-index-lookup (R1736): good
 - unneeded-not (C0113): good
 - consider-using-enumerate (C0200): disabled
 - consider-iterating-dictionary (C0201): good
@@ -368,7 +368,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - cell-var-from-loop (W0640): disabled
 - possibly-unused-variable (W0641): improve message (but investigate relationship with E9969)
 - self-cls-assignment (W0642): good
-- potential-index-error (E0643): *create*
+- potential-index-error (E0643): good
 - unbalanced-dict-unpacking (W0644): *create*
 
 ## Threading checker
