@@ -45,7 +45,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - self-assigning-variable (W0127): good
 - redeclared-assigned-name (W0128): good
 - named-expr-without-context (W0131): disabled
-- pointless-exception-statement (W0133): *create*
+- pointless-exception-statement (W0133): good
 - comparison-with-callable (W0143): improve message
 - lost-exception (W0150): disabled
 - nan-comparison (W0177): disabled
@@ -151,7 +151,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - raising-format-tuple (W0715): good
 - wrong-exception-operation (W0716): good
 - broad-exception-caught (W0718): good
-- broad-exception-raised (W0719): *create*
+- broad-exception-raised (W0719): good
 ## Format checker
 
 - unnecessary-semicolon (W0301): good
@@ -186,7 +186,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - wrong-import-position (C0413): good
 - useless-import-alias (C0414): good
 - import-outside-toplevel (C0415): good
-- shadowed-import (W0416): *create*
+- shadowed-import (W0416): good
 
 ## Lambda-Expressions checker
 
@@ -337,7 +337,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - unhashable-dict-key (E1140): good
 - dict-iter-missing-items (E1141): good
 - await-outside-async (E1142): disabled
-- invalid-slice-step (E1144): *create*
+- invalid-slice-step (E1144): good
 - keyword-arg-before-vararg (W1113): disabled
 - arguments-out-of-order (W1114): good
 - non-str-assignment-to-dunder-name (W1115): disabled
@@ -369,7 +369,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - possibly-unused-variable (W0641): improve message (but investigate relationship with E9969)
 - self-cls-assignment (W0642): good
 - potential-index-error (E0643): good
-- unbalanced-dict-unpacking (W0644): *create*
+- unbalanced-dict-unpacking (W0644): good
 
 ## Threading checker
 
@@ -406,8 +406,8 @@ This page tracks the status of the Pylint checks used by PythonTA.
 
 ## Nested Min-Max checker
 
-- nested-min-max (W3301): *create*
+- nested-min-max (W3301): good
 
 ## Bad Chained Comparison
 
-- bad-chained-comparison (W3601): *create*
+- bad-chained-comparison (W3601): good
