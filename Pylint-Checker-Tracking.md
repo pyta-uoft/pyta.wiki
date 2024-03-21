@@ -254,6 +254,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - use-list-literal (R1734): good
 - use-dict-literal (R1735): good
 - unnecessary-list-index-lookup (R1736): good
+- use-yield-from (R1737): *create*
 - unneeded-not (C0113): good
 - consider-using-enumerate (C0200): disabled
 - consider-iterating-dictionary (C0201): good
@@ -282,6 +283,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - deprecated-decorator (W1513): disabled
 - unspecified-encoding (W1514): disabled
 - method-cache-max-size-none (W1518): disabled
+- deprecated-attribute (W4906): *create*
 
 ## String checker
 
