@@ -133,6 +133,7 @@ This page tracks the status of the Pylint checks used by PythonTA.
 - too-many-locals (R0914): good
 - too-many-statements (R0915): good
 - too-many-boolean-expressions (R0916): good
+- too-many-positional-arguments: disabled
 
 ## Exceptions checker
 
